@@ -52,9 +52,107 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       padding-bottom: calc(82px + env(safe-area-inset-bottom));
       min-height: 100dvh;
+    }
+
+    /* Crisp Textbook Math Typography */
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      font-style: normal;
+      font-weight: 500;
+    }
+    sup { top: -0.44em; }
+    sub { bottom: -0.22em; }
+
+    .mvar {
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.06em;
+      letter-spacing: 0.01em;
+    }
+    .mvar sub, .mvar sup {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-style: normal;
+      font-size: 0.68em;
+      letter-spacing: 0;
+      margin-left: 0.5px;
+    }
+    .mchip {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+      font-size: 0.98em;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    html.light .mchip {
+      background: rgba(2, 132, 199, 0.08);
+      border-color: rgba(2, 132, 199, 0.22);
+    }
+
+    .formula-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .formula-pill {
+      flex: 1 1 auto;
+      min-width: 140px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      text-align: center;
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .formula-pill .flabel {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.2;
+      font-size: 0.94em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.25px solid currentColor;
+      padding: 0 4px 2px;
+    }
+    .frac > span:last-child {
+      padding: 2px 4px 0;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt-sign { font-size: 1.15em; margin-right: 1px; }
+    .sqrt-body {
+      border-top: 1.25px solid currentColor;
+      padding: 1px 3px 0;
     }
 
     .container {
@@ -301,7 +399,7 @@
       margin: 0;
       font-size: 20px;
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.4;
     }
     .card-tap-hint {
       margin-top: 22px;
@@ -312,15 +410,16 @@
     .card-back {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
       user-select: text;
     }
     .card-back h3 {
       margin: 0;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--muted);
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
+      line-height: 1.4;
     }
     .sec-label {
       font-size: 11px;
@@ -328,36 +427,17 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .points-list {
       margin: 0;
       padding-left: 18px;
-      font-size: 14px;
+      font-size: 14.2px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+      line-height: 1.55;
     }
-    .formula-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
-      overflow-x: auto;
-      line-height: 1.6;
-    }
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 3px;
-      line-height: 1.15;
-    }
-    .frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
-    .frac > span:last-child { padding: 1px 3px 0; }
 
     .svg-box {
       background: var(--surface-2);
@@ -381,21 +461,24 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 12.5px;
+      font-size: 13px;
+      line-height: 1.5;
     }
     .trick-box {
       border-left: 3px solid var(--warn);
       background: var(--warn-bg);
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
     }
     .hook-box {
       border-left: 3px solid var(--accent);
       background: rgba(56, 189, 248, 0.1);
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.5px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
     }
 
     .card-footer-hint {
@@ -484,16 +567,39 @@
       color: var(--text);
       border-radius: 14px;
       padding: 12px 14px;
-      font-size: 14px;
+      font-size: 14.5px;
       cursor: pointer;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       transition: all 0.15s;
-      line-height: 1.4;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 11px;
     }
     .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
-    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--text); font-weight: 600; }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .opt-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--text); font-weight: 500; }
+    .opt-btn.correct .opt-letter { background: var(--ok); color: #052e16; border-color: var(--ok); }
     .opt-btn.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--text); }
-    .opt-btn.dim { opacity: 0.5; }
+    .opt-btn.wrong .opt-letter { background: var(--bad); color: #4c0519; border-color: var(--bad); }
+    .opt-btn.dim { opacity: 0.48; }
 
     .primary-btn {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -528,7 +634,7 @@
       padding: 14px;
       margin-bottom: 10px;
     }
-    .cheat-item h4 { margin: 0 0 8px; font-size: 14.5px; line-height: 1.35; }
+    .cheat-item h4 { margin: 0 0 10px; font-size: 14.5px; line-height: 1.4; }
 
     details.acc {
       background: var(--surface);
@@ -540,16 +646,17 @@
     details.acc summary {
       cursor: pointer;
       font-weight: 600;
-      font-size: 13.5px;
+      font-size: 13.8px;
+      line-height: 1.45;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    details.acc summary::after { content: "＋"; color: var(--accent); font-weight: 700; }
+    details.acc summary::after { content: "＋"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
     details.acc[open] summary::after { content: "−"; }
-    details.acc p { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    details.acc p { margin: 9px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 
     .check-row {
       display: flex;
@@ -577,7 +684,7 @@
         <h1>ЖБК · Аттестация</h1>
         <p>21 вопрос · Недвига · С.Д.А. · Кононов · Габрусенко</p>
       </div>
-      <button id="theme-toggle" class="icon-btn" title="Сменить тему">☀️ Тема</button>
+      <button id="theme-toggle" class="icon-btn" title="Сменить тему">☀️ Светлая</button>
     </div>
 
     <!-- Global Progress -->
@@ -650,7 +757,7 @@
               </div>
               <div>
                 <div class="sec-label">Точные формулы курса</div>
-                <div id="c-formula" class="formula-box"></div>
+                <div id="c-formula" class="formula-grid"></div>
               </div>
               <div id="c-svg-wrap" class="svg-box hidden"></div>
               <div class="grid-2">
@@ -724,9 +831,9 @@
           </div>
         </div>
         <span id="q-ref" class="badge" style="display:inline-block;margin-bottom:8px;"></span>
-        <h3 id="q-text" style="margin:0 0 14px;font-size:16px;line-height:1.4;"></h3>
+        <h3 id="q-text" style="margin:0 0 14px;font-size:16.5px;line-height:1.5;"></h3>
         <div id="q-opts"></div>
-        <div id="q-fb" class="hidden mini-box" style="margin-top:10px;line-height:1.45;"></div>
+        <div id="q-fb" class="hidden mini-box" style="margin-top:10px;line-height:1.55;"></div>
         <div style="display:flex;justify-content:flex-end;margin-top:12px;">
           <button id="q-next" class="primary-btn hidden">Дальше →</button>
         </div>
@@ -745,7 +852,7 @@
 
     <!-- TAB 3: CHEATSHEET -->
     <section id="tab-cheat" class="hidden">
-      <input id="cheat-search" class="search-input" type="search" placeholder="🔎 Поиск: тавр, хомут, прогон, 16, ползучесть, ξR..." />
+      <input id="cheat-search" class="search-input" type="search" placeholder="🔎 Поиск: тавр, хомут, прогон, 16, ползучесть, ξ..." />
       <div id="cheat-list"></div>
 
       <h3 style="margin:20px 0 10px;font-size:16px;">⚡ Топ-10 каверзных вопросов от Габрусенко</h3>
@@ -776,7 +883,59 @@
   </nav>
 
   <script>
-    const f = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+    // Math Helpers: crisp textbook rendering everywhere
+    const f = (a, b) => `<span class="frac"><span>${fmtMath(a)}</span><span>${fmtMath(b)}</span></span>`;
+    const sq = (a) => `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-body">${fmtMath(a)}</span></span>`;
+    const fp = (html, label = '') => `<div class="formula-pill">${label ? `<span class="flabel">${label}</span>` : ''}<span>${fmtMath(html)}</span></div>`;
+
+    // Converts math notation like R_bt, A_s', b'_f, ε_b2, 10^-5, h_0^2 into clean textbook HTML
+    // Safely skips existing HTML tags (<...>)
+    function fmtMath(input) {
+      if (!input) return '';
+      const parts = String(input).split(/(<[^>]+>)/g);
+      return parts.map(part => {
+        if (part.startsWith('<')) return part;
+        let s = part;
+        // 1. Prime + subscript + optional superscript: e.g. b'_f, h'_пол, A'_s
+        s = s.replace(/([A-Za-zΑ-Ωα-ωА-Яа-яЁё])(['′])_([A-Za-zΑ-Ωα-ωА-Яа-яЁё0-9,.]+)(\^([−\-]?[0-9a-zA-Z]+))?/g, (_, base, _p, sub, _supAll, sup) => {
+          let trail = '';
+          while (sub.length > 1 && /[.,]$/.test(sub)) { trail = sub.slice(-1) + trail; sub = sub.slice(0, -1); }
+          const supClean = sup ? sup.replace(/-/g, '−') : '';
+          return `<span class="mvar">${base}′<sub>${sub}</sub>${supClean ? `<sup>${supClean}</sup>` : ''}</span>${trail}`;
+        });
+        // 2. Variable + superscript + subscript: e.g. R^v_crc, R^0_crc
+        s = s.replace(/([A-Za-zΑ-Ωα-ω])\^([A-Za-z0-9]+)_([A-Za-zΑ-Ωα-ωА-Яа-яЁё0-9,.]+)/g, (_, base, sup, sub) => {
+          let trail = '';
+          while (sub.length > 1 && /[.,]$/.test(sub)) { trail = sub.slice(-1) + trail; sub = sub.slice(0, -1); }
+          return `<span class="mvar">${base}<sub>${sub}</sub><sup>${sup}</sup></span>${trail}`;
+        });
+        // 3. Variable + subscript + optional prime + optional superscript: e.g. R_bt, A_s', h_0^2, E_b,τ, У_разр, Q_тто
+        s = s.replace(/([A-Za-zΑ-Ωα-ωА-Яа-яЁё])_([A-Za-zΑ-Ωα-ωА-Яа-яЁё0-9,.]+)(['′])?(\^([−\-]?[0-9a-zA-Z]+))?/g, (_, base, sub, pr, _supAll, sup) => {
+          let trail = '';
+          while (sub.length > 1 && /[.,]$/.test(sub)) { trail = sub.slice(-1) + trail; sub = sub.slice(0, -1); }
+          const supClean = sup ? sup.replace(/-/g, '−') : '';
+          return `<span class="mvar">${base}${pr ? '′' : ''}<sub>${sub}</sub>${supClean ? `<sup>${supClean}</sup>` : ''}</span>${trail}`;
+        });
+        // 4. Standalone primed variables: a', e', b', E'
+        s = s.replace(/(^|[\s(\[+−\-·=≤≥<>])([aehbEM])(['′])(?=[\s)\].,;:!+?−\-·=≤≥<>]|$)/g, (_, pre, v) => {
+          return `${pre}<span class="mvar">${v}′</span>`;
+        });
+        // 5. Powers with ^: 10^-5, π^2, l^2, м^3
+        s = s.replace(/([A-Za-zΑ-Ωα-ωА-Яа-яЁё0-9)])\^([−\-+]?[0-9]+|[a-zA-Z])/g, (_, base, sup) => {
+          return `${base}<sup>${sup.replace(/-/g, '−')}</sup>`;
+        });
+        // 6. Unicode superscripts/subscripts cleanup for uniform look
+        s = s.replace(/([A-Za-zΑ-Ωα-ωА-Яа-яЁё0-9)])²/g, '$1<sup>2</sup>');
+        s = s.replace(/([A-Za-zΑ-Ωα-ωА-Яа-яЁё0-9)])³/g, '$1<sup>3</sup>');
+        s = s.replace(/10⁻([0-9])/g, '10<sup>−$1</sup>');
+        s = s.replace(/10⁵/g, '10<sup>5</sup>');
+        s = s.replace(/([hleaαφqσ])₀/g, '<span class="mvar">$1<sub>0</sub></span>');
+        s = s.replace(/([φM])₁/g, '<span class="mvar">$1<sub>1</sub></span>');
+        s = s.replace(/([φM])₂/g, '<span class="mvar">$1<sub>2</sub></span>');
+        s = s.replace(/([φM])₃/g, '<span class="mvar">$1<sub>3</sub></span>');
+        return s;
+      }).join('');
+    }
 
     const BLOCKS = [
       { id: 'all', name: 'Все (21)' },
@@ -790,49 +949,44 @@
 
     const SVGS = {
       stages: `<svg viewBox="0 0 360 115" width="360" height="115" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" font-size="11" font-family="sans-serif">
-        <!-- Stage I -->
-        <text x="52" y="14" fill="currentColor" text-anchor="middle" font-weight="700">Стадия I (M_crc)</text>
+        <text x="52" y="14" fill="currentColor" text-anchor="middle" font-weight="700">Стадия I (Mcrc)</text>
         <rect x="20" y="22" width="28" height="75" stroke-opacity="0.5"/>
         <circle cx="28" cy="88" r="2.5" fill="#38bdf8" stroke="none"/><circle cx="40" cy="88" r="2.5" fill="#38bdf8" stroke="none"/>
         <line x1="62" y1="22" x2="62" y2="97" stroke-opacity="0.5"/>
         <polygon points="62,22 92,22 62,62" fill="rgba(56,189,248,0.28)" stroke="#38bdf8"/>
         <polygon points="62,62 46,72 46,97 62,97" fill="rgba(251,113,133,0.25)" stroke="#fb7185"/>
         <text x="76" y="109" fill="#94a3b8" text-anchor="middle" font-size="10">без трещин</text>
-        <!-- Stage II -->
-        <text x="180" y="14" fill="currentColor" text-anchor="middle" font-weight="700">Стадия II (a_crc, f)</text>
+        <text x="180" y="14" fill="currentColor" text-anchor="middle" font-weight="700">Стадия II (acrc, f)</text>
         <rect x="148" y="22" width="28" height="75" stroke-opacity="0.5"/>
         <line x1="162" y1="97" x2="162" y2="62" stroke="#fb7185" stroke-dasharray="3 2"/>
         <circle cx="156" cy="88" r="2.5" fill="#38bdf8" stroke="none"/><circle cx="168" cy="88" r="2.5" fill="#38bdf8" stroke="none"/>
         <line x1="190" y1="22" x2="190" y2="97" stroke-opacity="0.5"/>
         <path d="M190,22 L218,22 Q212,48 190,56 Z" fill="rgba(56,189,248,0.28)" stroke="#38bdf8"/>
         <line x1="190" y1="88" x2="168" y2="88" stroke="#fb7185" stroke-width="2"/>
-        <text x="195" y="92" fill="#fb7185" font-size="10">σs&lt;Rs</text>
+        <text x="195" y="92" fill="#fb7185" font-size="10">σs &lt; Rs</text>
         <text x="195" y="109" fill="#94a3b8" text-anchor="middle" font-size="10">с трещинами</text>
-        <!-- Stage III -->
-        <text x="305" y="14" fill="currentColor" text-anchor="middle" font-weight="700">Стадия III (M_ult)</text>
+        <text x="305" y="14" fill="currentColor" text-anchor="middle" font-weight="700">Стадия III (Mult)</text>
         <line x1="295" y1="22" x2="295" y2="97" stroke-opacity="0.5"/>
         <rect x="295" y="22" width="32" height="30" fill="rgba(56,189,248,0.35)" stroke="#38bdf8"/>
         <text x="311" y="40" fill="currentColor" text-anchor="middle" font-size="10">Rb</text>
         <text x="285" y="40" fill="#94a3b8" text-anchor="end" font-size="10">x</text>
         <line x1="295" y1="88" x2="262" y2="88" stroke="#34d399" stroke-width="2.5"/>
-        <text x="298" y="92" fill="#34d399" font-size="10">RsAs</text>
+        <text x="298" y="92" fill="#34d399" font-size="10">Rs·As</text>
         <text x="305" y="109" fill="#94a3b8" text-anchor="middle" font-size="10">прямоугольник!</text>
       </svg>`,
       tbeam: `<svg viewBox="0 0 320 110" width="320" height="110" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" font-size="11" font-family="sans-serif">
-        <!-- Case 1 -->
-        <text x="78" y="14" fill="currentColor" text-anchor="middle" font-weight="700">1-й сл.: x ≤ h'f (в полке)</text>
+        <text x="78" y="14" fill="currentColor" text-anchor="middle" font-weight="700">1-й сл.: x ≤ h′f (в полке)</text>
         <path d="M22,24 H134 V46 H94 V96 H62 V46 H22 Z" stroke-opacity="0.6"/>
         <rect x="22" y="24" width="112" height="16" fill="rgba(56,189,248,0.3)" stroke="#38bdf8"/>
         <line x1="16" y1="40" x2="140" y2="40" stroke="#fbbf24" stroke-dasharray="4 2"/>
         <circle cx="70" cy="88" r="2.5" fill="#34d399" stroke="none"/><circle cx="86" cy="88" r="2.5" fill="#34d399" stroke="none"/>
-        <text x="78" y="107" fill="#94a3b8" text-anchor="middle" font-size="10">как прямоугольник b'f</text>
-        <!-- Case 2 -->
-        <text x="240" y="14" fill="currentColor" text-anchor="middle" font-weight="700">2-й сл.: x &gt; h'f (в ребре)</text>
+        <text x="78" y="107" fill="#94a3b8" text-anchor="middle" font-size="10">прямоугольник шириной b′f</text>
+        <text x="240" y="14" fill="currentColor" text-anchor="middle" font-weight="700">2-й сл.: x &gt; h′f (в ребре)</text>
         <path d="M184,24 H296 V46 H256 V96 H224 V46 H184 Z" stroke-opacity="0.6"/>
         <path d="M184,24 H296 V46 H256 V64 H224 V46 H184 Z" fill="rgba(56,189,248,0.3)" stroke="#38bdf8"/>
         <line x1="178" y1="64" x2="302" y2="64" stroke="#fbbf24" stroke-dasharray="4 2"/>
         <circle cx="232" cy="88" r="2.5" fill="#34d399" stroke="none"/><circle cx="248" cy="88" r="2.5" fill="#34d399" stroke="none"/>
-        <text x="240" y="107" fill="#94a3b8" text-anchor="middle" font-size="10">свесы (b'f−b)·h'f + ребро b·x</text>
+        <text x="240" y="107" fill="#94a3b8" text-anchor="middle" font-size="10">свесы (b′f−b)·h′f + ребро b·x</text>
       </svg>`,
       shear: `<svg viewBox="0 0 320 105" width="320" height="105" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" font-size="11" font-family="sans-serif">
         <rect x="20" y="20" width="280" height="62" stroke-opacity="0.6"/>
@@ -841,13 +995,12 @@
         <line x1="100" y1="24" x2="100" y2="78" stroke="#38bdf8" stroke-width="1.5"/>
         <line x1="125" y1="24" x2="125" y2="78" stroke="#38bdf8" stroke-width="1.5"/>
         <line x1="50" y1="92" x2="145" y2="92" stroke="#fbbf24"/>
-        <text x="97" y="103" fill="#fbbf24" text-anchor="middle" font-size="10">проекция c (h₀ ≤ c ≤ 2h₀)</text>
+        <text x="97" y="103" fill="#fbbf24" text-anchor="middle" font-size="10">проекция c (h0 ≤ c ≤ 2h0)</text>
         <text x="155" y="34" fill="#34d399" font-size="10">Qb (сжатый бетон)</text>
         <text x="155" y="54" fill="#38bdf8" font-size="10">Qsw = 0.75·qsw·c (хомуты)</text>
-        <text x="155" y="72" fill="#fb7185" font-size="10">трещина под ~45° (σmt &gt; Rbt)</text>
+        <text x="155" y="72" fill="#fb7185" font-size="10">трещина ~45° (σmt &gt; Rbt)</text>
       </svg>`,
       ecc: `<svg viewBox="0 0 340 115" width="340" height="115" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" font-size="11" font-family="sans-serif">
-        <!-- Diagram Nu-Mu -->
         <line x1="30" y1="95" x2="155" y2="95" stroke-opacity="0.7"/>
         <line x1="30" y1="95" x2="30" y2="15" stroke-opacity="0.7"/>
         <text x="150" y="90" fill="#94a3b8" font-size="10">Mu</text>
@@ -857,25 +1010,22 @@
         <text x="132" y="65" fill="#fbbf24" font-size="10">ξ=ξR</text>
         <text x="82" y="46" fill="#fb7185" font-size="10">2-й сл. (ξ&gt;ξR)</text>
         <text x="78" y="84" fill="#34d399" font-size="10">1-й сл. (ξ≤ξR)</text>
-        <!-- Column bend -->
         <line x1="225" y1="18" x2="225" y2="98" stroke-opacity="0.4" stroke-dasharray="3 3"/>
         <path d="M225,18 Q250,58 225,98" stroke="#38bdf8" stroke-width="2.5"/>
         <line x1="250" y1="10" x2="250" y2="30" stroke="#fb7185" stroke-width="2"/>
-        <text x="255" y="22" fill="#fb7185" font-size="10">N (e₀)</text>
+        <text x="255" y="22" fill="#fb7185" font-size="10">N (e0)</text>
         <line x1="225" y1="58" x2="238" y2="58" stroke="#fbbf24" stroke-width="1.8"/>
-        <text x="244" y="61" fill="#fbbf24" font-size="10">f → e₀·η</text>
+        <text x="244" y="61" fill="#fbbf24" font-size="10">f → e0·η</text>
         <text x="245" y="109" fill="#94a3b8" text-anchor="middle" font-size="10">деформированная схема</text>
       </svg>`,
       slab: `<svg viewBox="0 0 340 105" width="340" height="105" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" font-size="10.5" font-family="sans-serif">
-        <!-- Ribbed panel cross section -->
         <text x="90" y="14" fill="currentColor" text-anchor="middle" font-weight="700">Ребристая панель (П-сечение)</text>
         <path d="M18,24 H162 V36 H148 V86 H134 V36 H46 V86 H32 V36 H18 Z" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.5"/>
         <line x1="46" y1="56" x2="134" y2="56" stroke="#fbbf24" stroke-dasharray="3 2"/>
         <text x="90" y="51" fill="#fbbf24" text-anchor="middle">диафрагма hд</text>
-        <text x="90" y="33" fill="currentColor" text-anchor="middle" font-size="9.5">полка hпл≥5см</text>
+        <text x="90" y="33" fill="currentColor" text-anchor="middle" font-size="9.5">полка hпл ≥ 5 см</text>
         <text x="39" y="99" fill="#34d399" text-anchor="middle">прод. ребро</text>
         <text x="141" y="99" fill="#34d399" text-anchor="middle">прод. ребро</text>
-        <!-- Envelope M -->
         <text x="260" y="14" fill="currentColor" text-anchor="middle" font-weight="700">Огибающая M прогона</text>
         <line x1="185" y1="56" x2="335" y2="56" stroke-opacity="0.7"/>
         <path d="M185,56 Q220,86 260,30 Q300,86 335,56" stroke="#38bdf8" stroke-width="2"/>
@@ -892,11 +1042,13 @@
         q: 'Достоинства и недостатки железобетонных конструкций',
         points: [
           'Сущность ЖБ: бетон держит сжатие, сталь — растяжение (повышает несущую способность балки до 20 раз и делает разрушение пластичным).',
-          '3 условия совместной работы: сцепление (70–80% за счёт рифления), близкий α_t ≈ 1·10⁻⁵ 1/°C, защита стали бетоном (2.5 см = 1 ч огня при 1000°C).',
+          '3 условия совместной работы: сцепление (70–80% за счёт рифления), близкий α_t ≈ 1·10^-5 °C^-1, защита стали бетоном (2.5 см = 1 ч огня при 1000 °C).',
           'Достоинства: долговечность, огнестойкость, формуемость, экономия стали (в 2.5–3.5 раза vs металл), местные материалы, жёсткость, монолитность, сейсмостойкость.',
-          'Недостатки: большая масса (ρ=2500 кг/м³), трещины в растянутой зоне и от усадки, тепло- и звукопроводность, сложность усиления/демонтажа, дороговизна опалубки (до 30%).'
+          'Недостатки: большая масса (ρ = 2500 кг/м^3), трещины в растянутой зоне и от усадки, тепло- и звукопроводность, сложность усиления/демонтажа, дороговизна опалубки (до 30%).'
         ],
-        formula: 'α<sub>bt</sub> ≈ (7…10)·10<sup>−6</sup> °C<sup>−1</sup> &nbsp;≈&nbsp; α<sub>s</sub> = 12·10<sup>−6</sup> °C<sup>−1</sup>',
+        formulas: [
+          fp('α_bt ≈ (7…10)·10^-6 °C^-1 ≈ α_s = 12·10^-6 °C^-1', 'Темп. расширение')
+        ],
         draw: 'Бетонная балка (хрупкий разрыв при первой трещине) рядом с ЖБ балкой (сжатый бетон сверху + растянутая арматура снизу).',
         hook: 'Плюсы = Д-О-Ф-Э-Ж (Долговечность, Огнестойкость, Формуемость, Экономичность, Жёсткость). Минусы = М-Т-П-С (Масса, Трещины, Проводность, Сложно переделать).',
         trick: '💡 <b>Каверза (Габрусенко):</b> «Зачем арматуре бетон?» — Защита от коррозии и огня + передача усилий через сцепление (без защитного слоя сталь не включится!).'
@@ -905,28 +1057,36 @@
         id: 2, block: 1,
         q: 'Прочностные свойства бетона при сжатии, растяжении и срезе. Классы и марки',
         points: [
-          'Кубиковая R (куб 150 мм, 28 сут) выше призменной R_b (призма 150×150×600, h/a=4): R_b ≈ (0.7–0.8)R — у куба трение плит пресса создаёт эффект обоймы (принцип Сен-Венана). В расчёт идёт R_b!',
-          'Влияние нагрузки (Недвига): длительно R_bl ≈ 0.9 R_b; выносливость R_f ≈ (0.5–0.7)R_b; динамика (0.1 с) R_d ≈ 1.2 R_b.',
-          'Растяжение R_bt в 10–15 (до 20) раз ниже сжатия. Срез R_sh ≈ 2 R_bt, скалывание (1.5–2)R_bt.',
+          'Кубиковая R (куб 150 мм, 28 сут) выше призменной R_b (призма 150×150×600, h/a = 4): R_b ≈ (0.7–0.8)R — у куба трение плит пресса создаёт эффект обоймы (принцип Сен-Венана). В расчёт идёт R_b!',
+          'Влияние нагрузки (Недвига): длительно R_bl ≈ 0.9·R_b; выносливость R_f ≈ (0.5–0.7)R_b; динамика (0.1 с) R_d ≈ 1.2·R_b.',
+          'Растяжение R_bt в 10–15 (до 20) раз ниже сжатия. Срез R_sh ≈ 2·R_bt, скалывание (1.5–2)R_bt.',
           'Класс (B, B_t, B_tb) — прочность в МПа с обеспеченностью 0.95: B = R_m(1 − 1.64·v). Марка — среднее значение: F (морозостойкость), W (водонепроницаемость, 0.1 МПа), D (плотность).'
         ],
-        formula: 'R<sub>b</sub> ≈ (0.7…0.8)R &nbsp;|&nbsp; B = R<sub>m</sub>(1 − 1.64·v) &nbsp;|&nbsp; R<sub>sh</sub> ≈ 2 R<sub>bt</sub>',
-        draw: 'Куб (разрушается двумя усечёнными пирамидами из-за трения) vs Призма h/a=4 (вертикальные трещины поперечного разрыва).',
-        hook: 'Класс = 95% гарантия (Гаусс 1.64v). Марка = F-W-D (Freeze, Water, Density).',
+        formulas: [
+          fp('R_b ≈ (0.7…0.8)·R', 'Призменная'),
+          fp('B = R_m(1 − 1.64·v)', 'Класс (95%)'),
+          fp('R_sh ≈ 2·R_bt', 'Срез')
+        ],
+        draw: 'Куб (разрушается двумя усечёнными пирамидами из-за трения) vs Призма h/a = 4 (вертикальные трещины поперечного разрыва).',
+        hook: 'Класс = 95% гарантия (Гаусс 1.64·v). Марка = F-W-D (Freeze, Water, Density).',
         trick: '💡 <b>Каверза:</b> «Зачем испытывают кубы, если в расчёте нужна призма?» — Призма в 4 раза тяжелее и сложнее центрируется; куб технологичнее, а R_b пересчитывают через коэффициент.'
       },
       {
         id: 3, block: 1,
         q: 'Деформативные свойства бетона, диаграмма σ–ε, влияние режима нагружения, модули деформации',
         points: [
-          'Деформации: объёмные (усадка ε_sh ≈ 3·10⁻⁴, набухание, температура) и силовые (упругие ε_el + пластические ε_pl).',
-          'Диаграмма σ_b–ε_b нелинейная: до 0.3 R_b почти линейна; границы микротрещин R⁰_crc и R^v_crc ≈ (0.7–0.8)R_b; пик R_b при ε_b0 = 0.002, нисходящая ветвь до ε_b2 = 0.0035; предельная растяжимость ε_btu ≈ 1.5·10⁻⁴.',
+          'Деформации: объёмные (усадка ε_sh ≈ 3·10^-4, набухание, температура) и силовые (упругие ε_el + пластические ε_pl).',
+          'Диаграмма σ_b–ε_b нелинейная: до 0.3·R_b почти линейна; границы микротрещин R^0_crc и R^v_crc ≈ (0.7–0.8)R_b; пик R_b при ε_b0 = 0.002, нисходящая ветвь до ε_b2 = 0.0035; предельная растяжимость ε_btu ≈ 1.5·10^-4.',
           'Режим нагружения: быстрое → прочность выше, пластики мало; длительное → прочность ниже на 15–20%, деформации в 2–4 раза выше; циклическое → усталость.',
-          'Модули: начальный E_b = tg α₀ (≈ 43000B/(21+B)), секущий E_b\' = σ_b/ε_b = ν·E_b, касательный dσ/dε, сдвига G = 0.42 E_b, длительный E_b,τ = E_b/(1+φ_b,cr).'
+          'Модули: начальный E_b = tg α_0 (≈ 43000B/(21+B)), секущий E_b\' = σ_b/ε_b = ν·E_b, касательный dσ/dε, сдвига G = 0.42·E_b, длительный E_b,τ = E_b/(1 + φ_b,cr).'
         ],
-        formula: `E<sub>b</sub>' = ${f('σ<sub>b</sub>', 'ε<sub>b</sub>')} = ν·E<sub>b</sub> &nbsp;|&nbsp; E<sub>b,τ</sub> = ${f('E<sub>b</sub>', '1 + φ<sub>b,cr</sub>')} &nbsp;|&nbsp; G = 0.42 E<sub>b</sub>`,
-        draw: 'Кривая σ–ε с пиком при ε_b0=0.002 и спадом до ε_b2=0.0035; показать касательную в нуле (E_b), секущую (E_b\') и 2-линейную диаграмму СП 63.',
-        hook: 'Пик на 2 промилле (0.002), обрыв на 3.5 промилле (0.0035), растяжимость 0.15 промилле (1.5·10⁻⁴).',
+        formulas: [
+          fp(`E_b' = ${f('σ_b', 'ε_b')} = ν·E_b`, 'Секущий'),
+          fp(`E_b,τ = ${f('E_b', '1 + φ_b,cr')}`, 'Длительный'),
+          fp('G = 0.42·E_b', 'Сдвиг')
+        ],
+        draw: 'Кривая σ–ε с пиком при ε_b0 = 0.002 и спадом до ε_b2 = 0.0035; показать касательную в нуле (E_b), секущую (E_b\') и 2-линейную диаграмму СП 63.',
+        hook: 'Пик на 2 промилле (0.002), обрыв на 3.5 промилле (0.0035), растяжимость 0.15 промилле (1.5·10^-4).',
         trick: '💡 <b>Каверза (Габрусенко):</b> «Почему при центральном сжатии эпюра σ прямолинейна, а при изгибе — криволинейна?» — Гипотеза плоских сечений даёт линейные ε, но кривая σ–ε бетона нелинейна!'
       },
       {
@@ -934,25 +1094,32 @@
         q: 'Ползучесть бетона и её влияние на работу железобетонных конструкций',
         points: [
           'Ползучесть — рост деформаций бетона во времени при постоянной длительной нагрузке (вязкое течение цементного геля, отжатие воды из пор, микротрещины). Затухает за 3–5 лет.',
-          'Линейная ползучесть (σ_b ≤ 0.5 R_b): ε_b,cr = C(t,τ)·σ_b; характеристика ползучести φ_b,cr = ε_b,cr / ε_el (обычно 1.5–3.5). Обратное явление — релаксация (падение σ при ε=const).',
+          'Линейная ползучесть (σ_b ≤ 0.5·R_b): ε_b,cr = C(t,τ)·σ_b; характеристика ползучести φ_b,cr = ε_b,cr / ε_el (обычно 1.5–3.5). Обратное явление — релаксация (падение σ при ε = const).',
           'Минусы: рост прогибов в 2–3 раза; потери преднапряжения; рост прогиба гибких стоек; в сжатых колоннах арматура догружается (Δσ_sc = ε_cr·E_s), а бетон разгружается!',
           'Плюсы: релаксация (сброс) пиковых напряжений от усадки, температуры, осадок опор; благоприятное перераспределение усилий в статически неопределимых системах.'
         ],
-        formula: `φ<sub>b,cr</sub> = ${f('ε<sub>b,cr</sub>', 'ε<sub>el</sub>')} &nbsp;|&nbsp; Δσ<sub>sc</sub> = ε<sub>b,cr</sub> · E<sub>s</sub>`,
-        draw: 'График ε(t) при σ=const: мгновенный скачок ε_el, далее плавный рост ε_b,cr с выходом на горизонтальную асимптоту.',
-        hook: 'Ползучесть «ползёт» при σ=const; Релаксация «расслабляется» при ε=const.',
-        trick: '💡 <b>Каверза (Габрусенко):</b> «Как ползучесть меняет напряжения в колонне?» — Внешняя N=const, бетон «ползёт» → арматура сжимается сильнее (ΔN_sc растёт) → бетон разгружается (N_b падает)!'
+        formulas: [
+          fp(`φ_b,cr = ${f('ε_b,cr', 'ε_el')}`, 'Характеристика'),
+          fp('ε_b,cr = C(t,τ)·σ_b', 'Линейная'),
+          fp('Δσ_sc = ε_b,cr · E_s', 'Догрузка стали')
+        ],
+        draw: 'График ε(t) при σ = const: мгновенный скачок ε_el, далее плавный рост ε_b,cr с выходом на горизонтальную асимптоту.',
+        hook: 'Ползучесть «ползёт» при σ = const; Релаксация «расслабляется» при ε = const.',
+        trick: '💡 <b>Каверза (Габрусенко):</b> «Как ползучесть меняет напряжения в колонне?» — Внешняя N = const, бетон «ползёт» → арматура сжимается сильнее (ΔN_sc растёт) → бетон разгружается (N_b падает)!'
       },
       {
         id: 5, block: 1,
         q: 'Виды арматуры, диаграммы σ–ε, факторы сцепления арматуры с бетоном',
         points: [
           'Назначение: рабочая и конструктивная (монтажная, распределительная, хомуты). Технология: горячекатаная стержневая (гладкая А240, период. А400, А500, А600–А1000) и холоднодеформированная (В500, Вр1200–1500, канаты К). Цифра = R_sn в МПа!',
-          'Свойства (Недвига): свариваемость (индекс С — А500С), хладноломкость (ниже −30°C), релаксация, выносливость R_sf.',
-          'Диаграммы: мягкие стали (А240–А500) имеют чёткую площадку текучести (E_s = 2·10⁵ МПа, расчётно — Прандтль); высокопрочные (А600+, Вр) — без площадки, берут условный предел текучести σ_0.2 (при ε_ост=0.2%).',
+          'Свойства (Недвига): свариваемость (индекс С — А500С), хладноломкость (ниже −30 °C), релаксация, выносливость R_sf.',
+          'Диаграммы: мягкие стали (А240–А500) имеют чёткую площадку текучести (E_s = 2·10^5 МПа, расчётно — Прандтль); высокопрочные (А600+, Вр) — без площадки, берут условный предел текучести σ_0.2 (при ε_ост = 0.2%).',
           '3 фактора сцепления (З-Т-С): 1) механическое зацепление выступов периодического профиля (~70–80%!), 2) трение от обжатия при усадке бетона, 3) склеивание (адгезия цементного геля).'
         ],
-        formula: 'E<sub>s</sub> = 2.0·10<sup>5</sup> МПа &nbsp;|&nbsp; σ<sub>0.2</sub> (ε<sub>ост</sub> = 0.2%)',
+        formulas: [
+          fp('E_s = 2.0·10^5 МПа', 'Модуль стали'),
+          fp('σ_0.2 (при ε_ост = 0.2%)', 'Условный предел')
+        ],
         draw: 'Две диаграммы σ_s–ε_s рядом: мягкая с «полкой» текучести и высокопрочная плавная с σ_0.2.',
         hook: 'Сцепление = З-Т-С: Зацепление (главное!), Трение, Склеивание. Цифра в классе = R_sn.',
         trick: '💡 <b>Каверза:</b> «Почему монтажные петли (Кононов) делают только из гладкой А240 (А-I), а не из А500?» — Гладкая мягкая сталь пластичнее и не ломается хрупко при рывках и морозе!'
@@ -966,9 +1133,13 @@
           'Стадия III (разрушение): Случай 1 (ξ ≤ ξ_R, норм./слабо арм.) — течёт арматура (σ_s = R_s), затем дробится бетон (пластически!). Случай 2 (ξ > ξ_R, переарм.) — дробится бетон при σ_s < R_s (хрупко, недопустимо!).',
           'В III стадии кривую сжатого бетона с нисходящей ветвью условно заменяют прямоугольником высотой x (погрешность < 5%). Считают прочность (1-я гр. ПС).'
         ],
-        formula: 'I → M<sub>crc</sub> &nbsp;|&nbsp; II → a<sub>crc</sub>, f (2-я гр. ПС) &nbsp;|&nbsp; III → M<sub>ult</sub> (1-я гр. ПС)',
+        formulas: [
+          fp('I → M_crc', 'До трещин'),
+          fp('II → a_crc, f', '2-я гр. ПС'),
+          fp('III → M_ult', '1-я гр. ПС')
+        ],
         svg: 'stages',
-        draw: '3 эпюры σ по высоте сечения (I: треугольник+трапеция; II: кривая+стрелка σ_s; III: прямоугольник R_b + стрелка R_s·A_s).',
+        draw: '3 эпюры σ по высоте сечения (I: треугольник + трапеция; II: кривая + стрелка σ_s; III: прямоугольник R_b + стрелка R_s·A_s).',
         hook: 'I — трещин нет, II — живём с трещинами, III — ломаемся (прямоугольник R_b!).',
         trick: '💡 <b>Каверза (Габрусенко):</b> «Почему в слабо армированной балке (x < x_R) бетон всё равно успевает дойти до R_b?» — Благодаря площадке текучести сталь тянется при постоянном R_s, сжатая зона уменьшается, и бетон догружается до ε_bu!'
       },
@@ -976,12 +1147,15 @@
         id: 7, block: 2,
         q: 'Методы расчёта по допускаемым напряжениям и разрушающим усилиям',
         points: [
-          'Метод допускаемых напряжений (Луи Навье 1826; в ЖБ с 1886 Кёнен до 1938): идеально упругий материал, треугольные эпюры, приведение стали ν = E_s/E_b (A_s,прив = ν·A_s); σ_b ≤ 0.45R, σ_s ≤ 0.5σ_y.',
+          'Метод допускаемых напряжений (Луи Навье 1826; в ЖБ с 1886 Кёнен до 1938): идеально упругий материал, треугольные эпюры, приведение стали ν = E_s/E_b (A_s,прив = ν·A_s); σ_b ≤ 0.45·R, σ_s ≤ 0.5·σ_y.',
           'Минусы допускаемых: игнорирует пластику → перерасход арматуры на 20–40%, истинный запас непредсказуем.',
-          'Метод разрушающих усилий (1938–1955 в СССР; А.Ф. Лолейт, А.А. Гвоздев): расчёт по III стадии с пластикой (прямоугольная эпюра, R_u=1.25R_b, S_b/S_0 ≤ 0.8). Условие: У ≤ У_разр / k (k = 1.8…2.4).',
+          'Метод разрушающих усилий (1938–1955 в СССР; А. Ф. Лолейт, А. А. Гвоздев): расчёт по III стадии с пластикой (прямоугольная эпюра, R_u = 1.25·R_b, S_b/S_0 ≤ 0.8). Условие: У ≤ У_разр / k (k = 1.8…2.4).',
           'Минусы разрушающих: один общий запас k не разделяет разброс нагрузок и материалов; нет расчёта по трещинам и прогибам. С 1955 г. заменён на МПС (Келдыш, Гвоздев, Стрелецкий).'
         ],
-        formula: 'Допуск.: σ ≤ [σ] &nbsp;|&nbsp; Лолейт (1938): У ≤ У<sub>разр</sub> / k',
+        formulas: [
+          fp('σ ≤ [σ] = R / k', 'Допускаемые'),
+          fp(`У ≤ ${f('У_разр', 'k')}`, 'Лолейт (1938)')
+        ],
         draw: 'Две эпюры рядом: упругий треугольник (допускаемые) vs прямоугольник III стадии (метод Лолейта).',
         hook: '1886 Упругий треугольник (Навье/Кёнен) → 1938 Пластика + единый k (Лолейт) → 1955 МПС (дифференцированные γ).',
         trick: '💡 <b>Каверза:</b> «В чём главный прорыв метода Лолейта?» — Впервые учёл реальную пластическую работу бетона и стали в III стадии (экономия стали 20–30%).'
@@ -992,41 +1166,53 @@
         points: [
           'Группы ПС (ГОСТ 27751): 1-я — потеря несущей способности (прочность, устойчивость); 2-я — затруднение эксплуатации (прогибы, трещины); плюс особые ПС (аварии, сейсмика).',
           'Нагрузки (СП 20): постоянные и временные (длительные, кратковременные, особые). Сочетания: основные (с коэфф. ψ_l, ψ_t: 1.0 / 0.9 / 0.7) и особые.',
-          'Сопротивления: нормативные R_bn, R_btn, R_sn (обеспеченность 0.95); расчётные 1-й гр.: R_b = R_bn/γ_b·γ_bi, R_s = R_sn/γ_s. Для 2-й гр. ПС γ = 1.0 (R_b,ser = R_bn).',
-          '4 группы коэффициентов надёжности: γ_f (по нагрузке: 1.1 ж/б, 1.2–1.3 полы, 1.2 полезн.), γ_b/γ_bt/γ_s (по материалу: 1.3 / 1.5 / 1.1–1.15), γ_bi (условия работы, γ_b1=0.9), γ_n (ответственность здания).'
+          'Сопротивления: нормативные R_bn, R_btn, R_sn (обеспеченность 0.95); расчётные 1-й гр.: R_b = (R_bn/γ_b)·γ_bi, R_s = R_sn/γ_s. Для 2-й гр. ПС γ = 1.0 (R_b,ser = R_bn).',
+          '4 группы коэффициентов надёжности: γ_f (по нагрузке: 1.1 ж/б, 1.2–1.3 полы, 1.2 полезн.), γ_b / γ_bt / γ_s (по материалу: 1.3 / 1.5 / 1.1–1.15), γ_bi (условия работы, γ_b1 = 0.9), γ_n (ответственность здания).'
         ],
-        formula: `F = F<sub>n</sub>·γ<sub>f</sub> &nbsp;|&nbsp; R<sub>b</sub> = ${f('R<sub>bn</sub>', 'γ<sub>b</sub>')}·γ<sub>bi</sub> &nbsp;|&nbsp; R<sub>s</sub> = ${f('R<sub>sn</sub>', 'γ<sub>s</sub>')}`,
+        formulas: [
+          fp('F = F_n · γ_f', 'Нагрузка'),
+          fp(`R_b = ${f('R_bn', 'γ_b')} · γ_bi`, 'Бетон'),
+          fp(`R_s = ${f('R_sn', 'γ_s')}`, 'Сталь')
+        ],
         draw: 'Дерево МПС: 2 главные ветви (1-я и 2-я гр. ПС) + 4 блока коэффициентов надёжности (γ_f, γ_m, γ_bi, γ_n).',
         hook: '4 буквы надёжности: f (force), b/s (бетон/сталь), bi (условия работы), n (назначение/ответственность).',
         trick: '💡 <b>Каверза:</b> «Какие нагрузки и γ используют для 2-й группы ПС?» — Нормативные нагрузки (γ_f = 1) и нормативные сопротивления (γ_b = γ_s = 1)!'
       },
       {
         id: 9, block: 3,
-        q: 'Изгибаемые элементы с одиночной арматурой. Проверка, подбор, ξR, μmax',
+        q: 'Изгибаемые элементы с одиночной арматурой. Проверка, подбор, ξ_R, μ_max',
         points: [
-          'Равновесие (III ст.): R_b·b·x = R_s·A_s и M ≤ M_ult = R_b·b·x·(h₀ − 0.5x). В обозначениях курса: A₀ (α_m) = M/(R_b·b·h₀²) = ξ(1−0.5ξ), плечо η (ζ) = 1−0.5ξ.',
-          'Граничная зона ξ_R = 0.8/(1 + ε_s,el/ε_b2) — одновременное достижение R_b и R_s. A_0R = ξ_R(1−0.5ξ_R). Макс. армирование: μ_max = ξ_R·(R_b/R_s)·100% (мин. μ_min ≥ 0.1%).',
-          'Проверка прочности: x = R_sA_s/(R_bb). Если x ≤ ξ_Rh₀ → считаем M_ult; если x > ξ_Rh₀ → в запас берём x = ξ_Rh₀. Проверяем M ≤ M_ult.',
-          'Подбор арматуры: A₀ = M/(R_b·b·h₀²) ≤ A_0R → находим ξ = 1−√(1−2A₀) и η = 1−0.5ξ → A_s = M/(η·h₀·R_s) = R_b·b·ξ·h₀/R_s. Если A₀ > A_0R — увеличиваем сечение/класс B или ставим двойную арматуру.'
+          'Равновесие (III ст.): R_b·b·x = R_s·A_s и M ≤ M_ult = R_b·b·x·(h_0 − 0.5x). В обозначениях курса: A_0 (α_m) = M/(R_b·b·h_0^2) = ξ(1 − 0.5ξ), плечо η (ζ) = 1 − 0.5ξ.',
+          'Граничная зона ξ_R — одновременное достижение R_b и R_s; A_0R = ξ_R(1 − 0.5ξ_R). Макс. армирование: μ_max = ξ_R·(R_b/R_s)·100% (мин. μ_min ≥ 0.1%).',
+          'Проверка прочности: x = R_s·A_s / (R_b·b). Если x ≤ ξ_R·h_0 → считаем M_ult; если x > ξ_R·h_0 → в запас берём x = ξ_R·h_0. Проверяем M ≤ M_ult.',
+          'Подбор арматуры: A_0 = M/(R_b·b·h_0^2) ≤ A_0R → находим ξ = 1 − √(1 − 2A_0) и η = 1 − 0.5ξ → A_s = M/(η·h_0·R_s). Если A_0 > A_0R — увеличиваем сечение/класс B или ставим двойную арматуру.'
         ],
-        formula: `A<sub>0</sub> = ${f('M', 'R<sub>b</sub> b h<sub>0</sub><sup>2</sup>')} ≤ A<sub>0R</sub> &nbsp;|&nbsp; ξ<sub>R</sub> = ${f('0.8', '1 + ε<sub>s,el</sub>/ε<sub>b2</sub>')} &nbsp;|&nbsp; A<sub>s</sub> = ${f('M', 'η h<sub>0</sub> R<sub>s</sub>')}`,
-        draw: 'Прямоугольник b×h, h₀=h−a, сжатый блок R_b высотой x, плечо z=h₀−0.5x, снизу вектор R_s·A_s.',
-        hook: 'Цепочка подбора: M → A₀ (≤ A_0R) → ξ, η → A_s. Чем выше класс бетона или стали — тем МЕНЬШЕ ξ_R!',
+        formulas: [
+          fp(`A_0 = ${f('M', 'R_b · b · h_0^2')} ≤ A_0R`),
+          fp(`ξ_R = ${f('0.8', '1 + ε_s,el / ε_b2')}`),
+          fp(`A_s = ${f('M', 'η · h_0 · R_s')}`)
+        ],
+        draw: 'Прямоугольник b × h, h_0 = h − a, сжатый блок R_b высотой x, плечо z = h_0 − 0.5x, снизу вектор R_s·A_s.',
+        hook: 'Цепочка подбора: M → A_0 (≤ A_0R) → ξ, η → A_s. Чем выше класс бетона или стали — тем МЕНЬШЕ ξ_R!',
         trick: '💡 <b>Каверза (Габрусенко):</b> «Почему при повышении класса бетона ξ_R уменьшается?» — Высокопрочный бетон более хрупкий, его ε_bu меньше, значит нейтральная ось поднимается вверх!'
       },
       {
         id: 10, block: 3,
         q: 'Балки с двойной арматурой. Проверка прочности и подбор арматуры',
         points: [
-          'Применяют при A₀ > A_0R (когда нельзя увеличить габариты балки) или при знакопеременных моментах. Сжатая арматура A_s\' разгружает бетон и снижает x до x_R.',
-          'Уравнения равновесия (при 2a\' ≤ x ≤ ξ_Rh₀): R_bbx + R_scA_s\' = R_sA_s; M ≤ R_bbx(h₀−0.5x) + R_scA_s\'(h₀−a\').',
-          'Особый случай (x < 2a\'): избыток A_s\' (σ_sc < R_sc), момент берём относительно A_s\': M ≤ R_s·A_s·(h₀ − a\').',
-          'Подбор (A_s\' неизвестна): минимум суммарной стали (A_s+A_s\') при x = ξ_Rh₀! Бетону даём M_b = A_0R·R_bbh₀², остаток (M−M_b) берёт пара A_s\' и часть A_s. Если A_s\' задана — вычитаем M\'_s и считаем M₁ как одиночную.'
+          'Применяют при A_0 > A_0R (когда нельзя увеличить габариты балки) или при знакопеременных моментах. Сжатая арматура A_s\' разгружает бетон и снижает x до x_R.',
+          'Уравнения равновесия (при 2a\' ≤ x ≤ ξ_R·h_0): R_b·b·x + R_sc·A_s\' = R_s·A_s; M ≤ R_b·b·x(h_0 − 0.5x) + R_sc·A_s\'(h_0 − a\').',
+          'Особый случай (x < 2a\'): избыток A_s\' (σ_sc < R_sc), момент берём относительно A_s\': M ≤ R_s·A_s·(h_0 − a\').',
+          'Подбор (A_s\' неизвестна): минимум суммарной стали (A_s + A_s\') при x = ξ_R·h_0! Бетону даём M_b = A_0R·R_b·b·h_0^2, остаток (M − M_b) берёт пара A_s\' и часть A_s. Если A_s\' задана — вычитаем M\'_s и считаем M_1 как одиночную.'
         ],
-        formula: `A<sub>s</sub>' = ${f('M − A<sub>0R</sub> R<sub>b</sub> b h<sub>0</sub><sup>2</sup>', 'R<sub>sc</sub>(h<sub>0</sub> − a\')')} &nbsp;|&nbsp; A<sub>s</sub> = ${f('ξ<sub>R</sub> R<sub>b</sub> b h<sub>0</sub> + R<sub>sc</sub> A<sub>s</sub>\'', 'R<sub>s</sub>')}`,
-        draw: 'Как в вопросе 9, но сверху на расстоянии a\' от грани добавлен вектор R_sc·A_s\' с плечом (h₀ − a\').',
+        formulas: [
+          fp(`A_s' = ${f('M − A_0R · R_b · b · h_0^2', 'R_sc · (h_0 − a\')')}`),
+          fp(`A_s = ${f('ξ_R · R_b · b · h_0 + R_sc · A_s\'', 'R_s')}`),
+          fp('M ≤ R_s · A_s · (h_0 − a\')', 'при x < 2a\'')
+        ],
+        draw: 'Как в вопросе 9, но сверху на расстоянии a\' от грани добавлен вектор R_sc·A_s\' с плечом (h_0 − a\').',
         hook: 'Бетон работает на максимум A_0R, а всё сверх максимума (ΔM) берёт пара сил A_s\' и A_s!',
-        trick: '💡 <b>Каверза (Габрусенко):</b> «Как может получиться x = 0 в двойной балке?» — При симметричном армировании R_sA_s = R_scA_s\'! Тогда просто проверяют M ≤ R_sA_s(h₀−a\').'
+        trick: '💡 <b>Каверза (Габрусенко):</b> «Как может получиться x = 0 в двойной балке?» — При симметричном армировании R_s·A_s = R_sc·A_s\'! Тогда просто проверяют M ≤ R_s·A_s·(h_0 − a\').'
       },
       {
         id: 11, block: 3,
@@ -1034,44 +1220,54 @@
         points: [
           'Полка работает ТОЛЬКО в сжатой зоне! Если полка в растянутой зоне — она в трещинах и не учитывается (считают прямоугольник шириной ребра b).',
           'Расчётная ширина полки b\'_f = b + 2s\'_f: свесы s\'_f ограничивают (≤ 1/6 пролёта, ≤ 1/2 расстояния в свету, по толщине h\'_f) из-за депланации (края отстают) и потери устойчивости.',
-          'Граница случаев: M_f = R_b·b\'_f·h\'_f·(h₀ − 0.5h\'_f) (при проверке: R_sA_s ≤ R_bb\'_fh\'_f). 1-й сл. (M ≤ M_f, x ≤ h\'_f, ось в полке) → прямоугольник шириной b\'_f!',
-          '2-й сл. (M > M_f, x > h\'_f, ось в ребре): сжатая зона = свесы (b\'_f−b)·h\'_f + ребро b·x. Подбор (Кононов): M_св → A_s1, затем M_р = M−M_св → A₀ → η → A_s2; A_s = A_s1 + A_s2.'
+          'Граница случаев: M_f = R_b·b\'_f·h\'_f·(h_0 − 0.5h\'_f) (при проверке: R_s·A_s ≤ R_b·b\'_f·h\'_f). 1-й сл. (M ≤ M_f, x ≤ h\'_f, ось в полке) → прямоугольник шириной b\'_f!',
+          '2-й сл. (M > M_f, x > h\'_f, ось в ребре): сжатая зона = свесы (b\'_f − b)·h\'_f + ребро b·x. Подбор (Кононов): M_св → A_s1, затем M_р = M − M_св → A_0 → η → A_s2; A_s = A_s1 + A_s2.'
         ],
-        formula: '2-й сл.: M ≤ R<sub>b</sub>bx(h<sub>0</sub>−0.5x) + R<sub>b</sub>(b<sub>f</sub>\'−b)h<sub>f</sub>\'(h<sub>0</sub>−0.5h<sub>f</sub>\')',
+        formulas: [
+          fp('M_f = R_b·b\'_f·h\'_f·(h_0 − 0.5h\'_f)', 'Граница'),
+          fp('M ≤ R_b·b·x(h_0 − 0.5x) + R_b(b\'_f − b)h\'_f(h_0 − 0.5h\'_f)', '2-й случай')
+        ],
         svg: 'tbeam',
-        draw: 'Сечение «Т» с размерами b\'_f, h\'_f, b, h₀ и двумя пунктирными линиями положения x (1-й случай в полке, 2-й — в ребре).',
-        hook: '2-й случай тавра = копия двойной арматуры, только вместо сжатой стали R_scA_s\' сверху стоят бетонные свесы R_b(b\'_f−b)h\'_f!',
+        draw: 'Сечение «Т» с размерами b\'_f, h\'_f, b, h_0 и двумя пунктирными линиями положения x (1-й случай в полке, 2-й — в ребре).',
+        hook: '2-й случай тавра = копия двойной арматуры, только вместо сжатой стали R_sc·A_s\' сверху стоят бетонные свесы R_b(b\'_f − b)h\'_f!',
         trick: '💡 <b>Каверза (Габрусенко):</b> «Есть ли минус у тавра с полкой в сжатой зоне?» — Да! Он почти всегда слабо армирован → больше удлинение стали → повышенное раскрытие трещин!'
       },
       {
         id: 12, block: 4,
         q: 'Причины наклонных трещин. Влияние касательных и главных напряжений. Проверка по наклонной полосе',
         points: [
-          'У опор одновременно действуют M и Q → возникают нормальные σ_x и касательные τ_xy = Q·S/(b·I_z).',
-          'Главные напряжения: σ_mt,mc = (σ_x+σ_y)/2 ± √(((σ_x−σ_y)/2)² + τ_xy²). На нейтральной оси σ=0 ⇒ σ_mt = +τ под углом 45°! При σ_mt > R_bt открываются наклонные трещины.',
+          'У опор одновременно действуют M и Q → возникают нормальные σ_x и касательные τ_xy = Q·S / (b·I_z).',
+          'Главные напряжения: на нейтральной оси σ = 0 ⇒ σ_mt = +τ под углом 45°! При σ_mt > R_bt открываются наклонные трещины.',
           '3 схемы разрушения у опоры (Недвига): 1) раздавливание бетона наклонной сжатой полосы; 2) сдвиг по наклонному сечению от Q; 3) поворот приопорного блока от M.',
-          'Проверка по наклонной полосе (защита стенки от раздавливания главными сжимающими σ_mc): Q ≤ φ_b1·R_b·b·h₀, где φ_b1 = 0.3. Хомуты тут не влияют!'
+          'Проверка по наклонной полосе (защита стенки от раздавливания главными сжимающими σ_mc): Q ≤ φ_b1·R_b·b·h_0, где φ_b1 = 0.3. Хомуты тут не влияют!'
         ],
-        formula: `σ<sub>mt,mc</sub> = ${f('σ<sub>x</sub>+σ<sub>y</sub>', '2')} ± √(${f('σ<sub>x</sub>−σ<sub>y</sub>', '2')})<sup>2</sup> + τ<sub>xy</sub><sup>2</sup> &nbsp;|&nbsp; Q ≤ 0.3 R<sub>b</sub> b h<sub>0</sub>`,
+        formulas: [
+          fp(`σ_mt,mc = ${f('σ_x + σ_y', '2')} ± ${sq(`(${f('σ_x − σ_y', '2')})^2 + τ_xy^2`)}`),
+          fp('Q ≤ 0.3 · R_b · b · h_0', 'Полоса')
+        ],
         svg: 'shear',
         draw: 'Приопорный участок балки: траектории главных напряжений под 45°, наклонные трещины и сжатые «подкосы» бетона между ними.',
-        hook: '0.3·R_b·b·h₀ — «потолок прочности стенки». Не прошёл → расширяй балку или повышай класс бетона, хомуты бесполезны!',
+        hook: '0.3·R_b·b·h_0 — «потолок прочности стенки». Не прошёл → расширяй балку или повышай класс бетона, хомуты бесполезны!',
         trick: '💡 <b>Каверза:</b> «Зачем проверять наклонную полосу, если мы всё равно поставим много хомутов?» — Чем больше хомутов, тем выше сжатие в наклонном бетонном подкосе; он может раздавиться раньше текучести хомутов!'
       },
       {
         id: 13, block: 4,
-        q: 'Прочность по наклонному сечению балок с хомутами. Ограничения Qb и Qsw. Конструирование хомутов',
+        q: 'Прочность по наклонному сечению балок с хомутами. Ограничения Q_b и Q_sw. Конструирование хомутов',
         points: [
-          'Основное условие: Q ≤ Q_sb = Q_b + Q_sw. Вклад бетона (M_b = 1.5·R_bt·b·h₀²): Q_b = M_b / c = 1.5·R_bt·b·h₀² / c.',
-          'Ограничения Q_b: 0.5·R_bt·b·h₀ ≤ Q_b ≤ 2.5·R_bt·b·h₀. Если Q ≤ Q_b,min = 0.5·R_bt·b·h₀ — хомуты по расчёту не нужны!',
-          'Вклад хомутов: Q_sw = 0.75·q_sw·c₀, где q_sw = R_sw·A_sw/s_w (R_sw=0.8R_s), ограничения: q_sw ≥ 0.25·R_bt·b и h₀ ≤ c₀ ≤ 2h₀.',
-          'Конструирование (Недвига и Кононов): у опор (расчётные) s₁ ≤ 0.5h₀, ≤ 300 мм и ≤ s_max = R_bt·b·h₀²/Q. В пролёте (конструкт. при h ≥ 150 мм в балках / ≥ 300 мм в плитах): s₂ ≤ 0.75h₀ и ≤ 500 мм. В сварных каркасах d_sw ≥ (1/3–1/4)d_s и ≥ 6 мм.'
+          'Основное условие: Q ≤ Q_sb = Q_b + Q_sw. Вклад бетона (M_b = 1.5·R_bt·b·h_0^2): Q_b = M_b / c = 1.5·R_bt·b·h_0^2 / c.',
+          'Ограничения Q_b: 0.5·R_bt·b·h_0 ≤ Q_b ≤ 2.5·R_bt·b·h_0. Если Q ≤ Q_b,min = 0.5·R_bt·b·h_0 — хомуты по расчёту не нужны!',
+          'Вклад хомутов: Q_sw = 0.75·q_sw·c_0, где q_sw = R_sw·A_sw / s_w (R_sw = 0.8·R_s), ограничения: q_sw ≥ 0.25·R_bt·b и h_0 ≤ c_0 ≤ 2h_0.',
+          'Конструирование (Недвига и Кононов): у опор (расчётные) s_1 ≤ 0.5h_0, ≤ 300 мм и ≤ s_max = R_bt·b·h_0^2 / Q. В пролёте (конструкт. при h ≥ 150 мм в балках / ≥ 300 мм в плитах): s_2 ≤ 0.75h_0 и ≤ 500 мм. В сварных каркасах d_sw ≥ (1/3–1/4)d_s и ≥ 6 мм.'
         ],
-        formula: `Q ≤ ${f('1.5 R<sub>bt</sub> b h<sub>0</sub><sup>2</sup>', 'c')} + 0.75 q<sub>sw</sub> c<sub>0</sub> &nbsp;|&nbsp; 0.5 ≤ ${f('Q<sub>b</sub>', 'R<sub>bt</sub> b h<sub>0</sub>')} ≤ 2.5 &nbsp;|&nbsp; s<sub>max</sub> = ${f('R<sub>bt</sub> b h<sub>0</sub><sup>2</sup>', 'Q')}`,
+        formulas: [
+          fp(`Q ≤ ${f('1.5·R_bt·b·h_0^2', 'c')} + 0.75·q_sw·c_0`),
+          fp('0.5·R_bt·b·h_0 ≤ Q_b ≤ 2.5·R_bt·b·h_0', 'Границы Q_b'),
+          fp(`s_max = ${f('R_bt·b·h_0^2', 'Q')}`, 'Макс. шаг')
+        ],
         svg: 'shear',
-        draw: 'Наклонное сечение проекцией c: Q_b над трещиной, вертикальные стрелки хомутов (q_sw·c₀) и раскладка шагов s₁ у опор / s₂ в пролёте.',
-        hook: 'Тройка цифр для Q_b: формула 1.5, пол 0.5, потолок 2.5 (всё × R_bt·b·h₀)! Для хомутов — 0.75 и минимум q_sw ≥ 0.25·R_bt·b.',
-        trick: '💡 <b>Каверза:</b> «Зачем нужно ограничение s_max = R_bt·b·h₀²/Q?» — Чтобы наклонная трещина гарантированно пересекла хотя бы один хомут, а не проскочила между ними!'
+        draw: 'Наклонное сечение проекцией c: Q_b над трещиной, вертикальные стрелки хомутов (q_sw·c_0) и раскладка шагов s_1 у опор / s_2 в пролёте.',
+        hook: 'Тройка цифр для Q_b: формула 1.5, пол 0.5, потолок 2.5 (всё × R_bt·b·h_0)! Для хомутов — 0.75 и минимум q_sw ≥ 0.25·R_bt·b.',
+        trick: '💡 <b>Каверза:</b> «Зачем нужно ограничение s_max = R_bt·b·h_0^2 / Q?» — Чтобы наклонная трещина гарантированно пересекла хотя бы один хомут, а не проскочила между ними!'
       },
       {
         id: 14, block: 4,
@@ -1079,12 +1275,16 @@
         points: [
           '2-я группа ПС (конец I стадии), нагрузки нормативные (γ_f = 1), сопротивление R_bt,ser = R_btn. Цель: проверить, появятся ли трещины и нужно ли считать a_crc и прогиб с трещинами.',
           'Условие при изгибе: M ≤ M_crc = R_bt,ser·W_pl (или σ_bt ≤ R_bt,ser). Если M > M_crc — трещины образуются.',
-          'Упругопластический момент сопротивления: W_pl = γ·W_red, где для прямоугольника и тавра с полкой в сжатой зоне γ = 1.3 (учёт пластики растянутого бетона!), W_red = I_red/y_t (A_red = A_b + αA_s + αA_s\', α = E_s/E_b).',
-          'При сжатии/растяжении (ядровая формула): M_r ≤ M_crc = R_bt,ser·W_pl ± N·r (r = W_red/A_red — радиус ядра сечения; «+» при сжатии/преднапряжении, «−» при растяжении).'
+          'Упругопластический момент сопротивления: W_pl = γ·W_red, где для прямоугольника и тавра с полкой в сжатой зоне γ = 1.3 (учёт пластики растянутого бетона!), W_red = I_red / y_t (A_red = A_b + αA_s + αA_s\', α = E_s/E_b).',
+          'При сжатии/растяжении (ядровая формула): M_r ≤ M_crc = R_bt,ser·W_pl ± N·r (r = W_red / A_red — радиус ядра сечения; «+» при сжатии/преднапряжении, «−» при растяжении).'
         ],
-        formula: `M ≤ M<sub>crc</sub> = R<sub>bt,ser</sub> · W<sub>pl</sub> &nbsp;|&nbsp; W<sub>pl</sub> = 1.3 W<sub>red</sub> &nbsp;|&nbsp; r = ${f('W<sub>red</sub>', 'A<sub>red</sub>')}`,
+        formulas: [
+          fp('M ≤ M_crc = R_bt,ser · W_pl', 'Изгиб'),
+          fp('W_pl = 1.3 · W_red', 'Прямоугольник'),
+          fp(`r = ${f('W_red', 'A_red')}`, 'Радиус ядра')
+        ],
         draw: 'Конец I стадии: треугольник в сжатой зоне + трапеция/прямоугольник R_bt,ser в растянутой; при сжатии показать ядровую точку r.',
-        hook: 'Сопромат даёт R·W, а ЖБ умножает на γ = 1.3 за пластику растянутого бетона и приводит сталь через α = E_s/E_b!',
+        hook: 'Сопромат даёт R·W, а ЖБ умножает на γ = 1.3 за пластику растянутого бетона и приводит сталь через α = E_s / E_b!',
         trick: '💡 <b>Каверза (Габрусенко):</b> «Почему пластика увеличивает момент сопротивления?» — Прямоугольная эпюра в растянутой зоне при том же краевом R_bt даёт в 1.3–1.75 раза большее усилие и момент, чем треугольная!'
       },
       {
@@ -1093,10 +1293,13 @@
         points: [
           'Условие (II стадия, 2-я гр. ПС): a_crc ≤ a_crc,ult. Для сохранности арматуры: 0.3 мм (продолж.) и 0.4 мм (непродолж.); для непроницаемости: 0.2 мм и 0.3 мм.',
           'Непродолжительное раскрытие считают с учётом ползучести: a_crc = a_crc,1 + a_crc,2 − a_crc,3 (1 — длит. от пост.+длит., 2 — кратковр. от полных, 3 — кратковр. от пост.+длит.).',
-          'Формула СП 63: a_crc = φ₁·φ₂·φ₃·ψ_s·(σ_s/E_s)·l_s. Коэфф.: φ₁ (1.0 кратковр. / 1.4 длит.), φ₂ (0.5 период. / 0.8 гладкая), φ₃ (1.0 изгиб / 1.2 растяж.), ψ_s = 1 − 0.8·M_crc/M, l_s = 0.5·(A_bt/A_s)·d_s (10d_s…40d_s; 100…400 мм).',
-          'Пути уменьшения a_crc: 1) меньше диаметр d_s при большем числе стержней (↓l_s!), 2) периодический профиль (φ₂=0.5), 3) увеличить A_s или h₀ (↓σ_s), 4) преднапряжение (σ_s−σ_sp), 5) повысить класс бетона (↑M_crc → ↓ψ_s).'
+          'Коэффициенты: φ_1 (1.0 кратковр. / 1.4 длит.), φ_2 (0.5 период. / 0.8 гладкая), φ_3 (1.0 изгиб / 1.2 растяж.), ψ_s = 1 − 0.8·M_crc/M; базовый шаг l_s в пределах 10d_s…40d_s и 100…400 мм.',
+          'Пути уменьшения a_crc: 1) меньше диаметр d_s при большем числе стержней (↓l_s!), 2) периодический профиль (φ_2 = 0.5), 3) увеличить A_s или h_0 (↓σ_s), 4) преднапряжение (σ_s − σ_sp), 5) повысить класс бетона (↑M_crc → ↓ψ_s).'
         ],
-        formula: `a<sub>crc</sub> = φ<sub>1</sub> φ<sub>2</sub> φ<sub>3</sub> ψ<sub>s</sub> ${f('σ<sub>s</sub>', 'E<sub>s</sub>')} l<sub>s</sub> &nbsp;|&nbsp; l<sub>s</sub> = 0.5 ${f('A<sub>bt</sub>', 'A<sub>s</sub>')} d<sub>s</sub>`,
+        formulas: [
+          fp(`a_crc = φ_1·φ_2·φ_3·ψ_s·${f('σ_s', 'E_s')}·l_s`),
+          fp(`l_s = 0.5·${f('A_bt', 'A_s')}·d_s`, 'Шаг трещин')
+        ],
         draw: 'Участок между двумя трещинами длиной l_s: эпюра σ_s с пиками в трещинах и провалом между ними (бетон помогает → ψ_s < 1).',
         hook: 'Трюк без перерасхода стали: замени 2 толстых стержня на 4 тонких той же A_s → диаметр d_s падает вдвое → трещина сужается!',
         trick: '💡 <b>Каверза (Лекция 14 С.Д.А.):</b> «Почему высокопрочную сталь нельзя применять без преднапряжения?» — Её рабочие σ_s в 3 раза выше → трещины a_crc раскроются в 3 раза шире нормы!'
@@ -1105,14 +1308,18 @@
         id: 16, block: 5,
         q: 'Внецентренное сжатие прямоугольного сечения: гибкость, деформ. состояние, случаи и равновесие',
         points: [
-          'Центрального сжатия не бывает: всегда учитывают случайный e_a = max(l/600; h/30; 10 мм). Стат. опр.: e₀ = M/N + e_a; стат. неопр.: max(M/N; e_a).',
-          'Влияние гибкости (l₀/h > 4): прогиб f увеличивает эксцентриситет → e_0,tot = η·e₀, где η = 1/(1−N/N_cr), N_cr = π²D/l₀², D = 0.15E_bI_b/[φ_l(0.3+δ_e)] + 0.7E_sI_s (φ_l = 1+M_l1/M₁, δ_e=e₀/h≥0.15). При l₀/h ≤ 4 берут η = 1.',
-          '1-й сл. (большие e₀, ξ ≤ ξ_R): течёт растянутая A_s (σ_s=R_s), затем дробится бетон (ориентир ηe₀ > 0.3h₀). 2-й сл. (малые e₀, ξ > ξ_R): дробится бетон при σ_s < R_s (может быть сжата). В сжатии 2-й сл. предпочтителен!',
-          'Уравнения равновесия (1-й сл., e = ηe₀ + h/2 − a): N_u = R_bbx + R_scA_s\' − R_sA_s и N_u·e = R_bbx(h₀−0.5x) + R_scA_s\'(h₀−a\'). При x < 2a\': N_u·e\' = R_sA_s(h₀−a\').'
+          'Центрального сжатия не бывает: всегда учитывают случайный e_a = max(l/600; h/30; 10 мм). Стат. опр.: e_0 = M/N + e_a; стат. неопр.: max(M/N; e_a).',
+          'Влияние гибкости (l_0/h > 4): прогиб f увеличивает эксцентриситет → e_0,tot = η·e_0. При l_0/h ≤ 4 берут η = 1. В жёсткости D: φ_l = 1 + M_l1/M_1, δ_e = e_0/h ≥ 0.15.',
+          '1-й сл. (большие e_0, ξ ≤ ξ_R): течёт растянутая A_s (σ_s = R_s), затем дробится бетон (ориентир ηe_0 > 0.3h_0). 2-й сл. (малые e_0, ξ > ξ_R): дробится бетон при σ_s < R_s (может быть сжата). В сжатии 2-й сл. предпочтителен!',
+          'Уравнения равновесия (1-й сл.): N_u = R_b·b·x + R_sc·A_s\' − R_s·A_s и N_u·e = R_b·b·x(h_0 − 0.5x) + R_sc·A_s\'(h_0 − a\'). При x < 2a\': N_u·e\' = R_s·A_s(h_0 − a\').'
         ],
-        formula: `η = ${f('1', '1 − N/N<sub>cr</sub>')} &nbsp;|&nbsp; N<sub>cr</sub> = ${f('π<sup>2</sup> D', 'l<sub>0</sub><sup>2</sup>')} &nbsp;|&nbsp; e = ηe<sub>0</sub> + ${f('h', '2')} − a`,
+        formulas: [
+          fp(`η = ${f('1', '1 − N / N_cr')}`),
+          fp(`N_cr = ${f('π^2 · D', 'l_0^2')}`),
+          fp(`e = η·e_0 + ${f('h', '2')} − a`)
+        ],
         svg: 'ecc',
-        draw: 'Изогнутая стойка с прогибом f (e₀+f = ηe₀) + сечение с силой N, расстояниями ηe₀, e, e\' и векторами R_bbx, R_scA_s\', R_sA_s.',
+        draw: 'Изогнутая стойка с прогибом f (e_0 + f = ηe_0) + сечение с силой N, расстояниями ηe_0, e, e\' и векторами R_b·b·x, R_sc·A_s\', R_s·A_s.',
         hook: 'Уравнения равновесия — копия двойной балки (вопрос 10), только вместо 0 стоит N, а вместо M стоит N·e!',
         trick: '💡 <b>Каверза (Габрусенко):</b> «Зачем хомуты в колонне, если Q почти нет?» — Чтобы сжатые продольные стержни не выпучились наружу (шаг ≤ 15d_s в вязаных / 20d_s в сварных)!'
       },
@@ -1120,74 +1327,92 @@
         id: 17, block: 5,
         q: 'Расчёт прочности внецентренно сжатых элементов при больших эксцентриситетах (подбор по 1 случаю)',
         points: [
-          'Признак 1-го случая: ξ ≤ ξ_R (ориентир ηe₀ > 0.3h₀, гарантированно при ηe₀ > h/2 − a\').',
-          'Несимметричное (Лекция 10 С.Д.А.): 1) задаём x = ξ_Rh₀ → находим A_s\' = (Ne − A_0R·R_bbh₀²)/[R_sc(h₀−a\')]. 2) Если A_s\' > A_s,min\', то A_s = (ξ_RR_bbh₀ − N)/R_s + A_s\'·R_sc/R_s.',
-          '3) Если A_s\' < A_s,min\' — принимаем конструктивно A_s\' = A_s,min\' (μ_min = 0.0010…0.0025 от l₀/h, для колонн не менее 2Ø16!), считаем A₀ = [Ne − A_s,min\'R_sc(h₀−a\')]/(R_bbh₀²) → ξ → A_s. Если x < 2a\': A_s = Ne\'/[R_s(h₀−a\')]. (Если A_s < 0 — это 2-й случай!).',
-          'Симметричное (A_s = A_s\', R_s = R_sc — основной случай колонн): из ΣN=0 сталь сокращается → x = N/(R_bb) ≤ ξ_Rh₀; из моментов A_s = A_s\' = [Ne − R_bbx(h₀−0.5x)]/[R_sc(h₀−a\')].'
+          'Признак 1-го случая: ξ ≤ ξ_R (ориентир ηe_0 > 0.3h_0, гарантированно при ηe_0 > h/2 − a\').',
+          'Несимметричное (Лекция 10 С.Д.А.): 1) задаём x = ξ_R·h_0 → находим A_s\' = (Ne − A_0R·R_b·b·h_0^2) / [R_sc(h_0 − a\')]. 2) Если A_s\' > A_s,min\', то A_s = (ξ_R·R_b·b·h_0 − N)/R_s + A_s\'·(R_sc/R_s).',
+          '3) Если A_s\' < A_s,min\' — принимаем конструктивно A_s\' = A_s,min\' (μ_min = 0.0010…0.0025 от l_0/h, для колонн не менее 2Ø16!), считаем A_0 = [Ne − A_s,min\'·R_sc(h_0 − a\')] / (R_b·b·h_0^2) → ξ → A_s. Если x < 2a\': A_s = Ne\' / [R_s(h_0 − a\')]. (Если A_s < 0 — это 2-й случай!).',
+          'Симметричное (A_s = A_s\', R_s = R_sc — основной случай колонн): из ΣN = 0 сталь сокращается → x = N / (R_b·b) ≤ ξ_R·h_0; из моментов находим A_s = A_s\'.'
         ],
-        formula: `Симм.: x = ${f('N', 'R<sub>b</sub> b')} ≤ ξ<sub>R</sub>h<sub>0</sub> &nbsp;|&nbsp; A<sub>s</sub> = A<sub>s</sub>' = ${f('Ne − R<sub>b</sub>bx(h<sub>0</sub>−0.5x)', 'R<sub>sc</sub>(h<sub>0</sub>−a\')')}`,
+        formulas: [
+          fp(`x = ${f('N', 'R_b · b')} ≤ ξ_R·h_0`, 'Симм.'),
+          fp(`A_s = A_s' = ${f('N·e − R_b·b·x(h_0 − 0.5x)', 'R_sc(h_0 − a\')')}`)
+        ],
         draw: 'Сечение колонны с A_s = A_s\': стрелки в стали равны и противоположны → всю силу N уравновешивает только бетон R_b·b·x!',
-        hook: 'При симметрии A_s = A_s\' силы в стали в ΣN=0 убивают друг друга — поэтому x = N/(R_b·b) считается за 1 секунду!',
+        hook: 'При симметрии A_s = A_s\' силы в стали в ΣN = 0 убивают друг друга — поэтому x = N/(R_b·b) считается за 1 секунду!',
         trick: '💡 <b>Каверза (С.Д.А.):</b> «Что означает, если при подборе по 1-му случаю получилось A_s < 0?» — Растянутая арматура вообще не нужна, в реальности это 2-й случай (малые эксцентриситеты)!'
       },
       {
         id: 18, block: 5,
         q: 'Расчёт прочности внецентренно сжатых элементов при малых эксцентриситетах (2 случай)',
         points: [
-          'Признак: ξ > ξ_R (ориентир ηe₀ < 0.3h₀). Разрушение начинается со сжатого бетона, напряжения в A_s не доходят до R_s (σ_s < R_s — растяжение, ноль или сжатие).',
-          'Интерполяционная формула для σ_s (при R_s=R_sc): σ_s = [2(1−ξ)/(1−ξ_R) − 1]·R_s. (При ξ=ξ_R → +R_s; при ξ=1 → −R_s, сжатие!).',
-          'Проверка прочности (по СП): из ΣN=0 с подстановкой σ_s(ξ) находят x = [N + R_sA_s·(1+ξ_R)/(1−ξ_R) − R_scA_s\'] / [R_bb + 2R_sA_s/(h₀(1−ξ_R))] и проверяют Ne ≤ R_bbx(h₀−0.5x) + R_scA_s\'(h₀−a\').',
-          'Подбор (Лекция 10 С.Д.А.): 1) сначала проверяют чисто бетонное сечение N ≤ b(h − 2e₀η)R_b (если проходит → ставят конструктивно A_s,min!). 2) Если нет — проверяют с A_s,min и усиливают методом последовательных приближений.'
+          'Признак: ξ > ξ_R (ориентир ηe_0 < 0.3h_0). Разрушение начинается со сжатого бетона, напряжения в A_s не доходят до R_s (σ_s < R_s — растяжение, ноль или сжатие).',
+          'Интерполяционная формула для σ_s (при R_s = R_sc): при ξ = ξ_R → σ_s = +R_s; при ξ = 1 → σ_s = −R_s (сжатие!).',
+          'Проверка прочности (по СП): из ΣN = 0 с подстановкой σ_s(ξ) находят x и проверяют N·e ≤ R_b·b·x(h_0 − 0.5x) + R_sc·A_s\'(h_0 − a\').',
+          'Подбор (Лекция 10 С.Д.А.): 1) сначала проверяют чисто бетонное сечение N ≤ b(h − 2e_0·η)R_b (если проходит → ставят конструктивно A_s,min!). 2) Если нет — проверяют с A_s,min и усиливают методом последовательных приближений.'
         ],
-        formula: `σ<sub>s</sub> = [${f('2(1−ξ)', '1−ξ<sub>R</sub>')} − 1]R<sub>s</sub> &nbsp;|&nbsp; Бетон без арм.: N ≤ b(h − 2e<sub>0</sub>η)R<sub>b</sub>`,
+        formulas: [
+          fp(`σ_s = [${f('2(1 − ξ)', '1 − ξ_R')} − 1]·R_s`),
+          fp('N ≤ b(h − 2e_0·η)R_b', 'Бетон без арм.')
+        ],
         svg: 'ecc',
-        draw: 'Эпюра сжатой колонны (x > ξ_Rh₀, σ_s < R_s) + диаграмма взаимодействия N_u–M_u (максимум M_u ровно при ξ = ξ_R!).',
-        hook: '2-й случай = линейная интерполяция σ_s от ξ + сначала проверь голый бетон b(h−2e₀η)R_b!',
+        draw: 'Эпюра сжатой колонны (x > ξ_R·h_0, σ_s < R_s) + диаграмма взаимодействия N_u–M_u (максимум M_u ровно при ξ = ξ_R!).',
+        hook: '2-й случай = линейная интерполяция σ_s от ξ + сначала проверь голый бетон b(h − 2e_0·η)R_b!',
         trick: '💡 <b>Каверза (Габрусенко):</b> «Почему в изгибе 2-й случай запрещают, а в колоннах он даже лучше 1-го?» — В колоннах главная задача держать N: чем больше сжатая зона бетона, тем выше N_u!'
       },
       {
         id: 19, block: 6,
         q: 'Проектирование промежуточной диафрагмы (поперечного ребра) сборной ребристой плиты (по Кононову)',
         points: [
-          'Назначение и размеры: опора для полки плиты (шаг подбирают так, чтобы l_y/l_x ≈ 1). Высота h_д ≈ (1/10)b_пан = 15–20 см; ширина внизу 4–6 см (под 1 каркас), вверху 8–10 см (b_д,ср = 60–80 мм).',
-          'Расчётная схема (Кононов): однопролётная свободно опёртая балка пролётом l_д = b_пан − b_р. Нагрузка с плиты по биссектрисам (45°): обычно треугольная (a\' > b_п, пик q₀ = (g+p)b_пан) + собств. вес g_св,д = (h_д−h_пл)b_д,ср·γ_жб·γ_f.',
-          'Усилия (треугольник): M = g_св,д·l_д²/8 + q₀·l_д²/12; Q = g_св,д·l_д/2 + q₀·l_д/4. Сечение — тавр с шириной полки b\'_пол ≈ (1/3)l_д (проверка оси в полке/ребре → A₀ → η → A_s).',
-          'Армирование: 1 плоский сварной каркас (1–2 рабочих стержня, монтажный d_s ≥ d_sw+2 мм, хомуты). Если Q ≤ 0.5bh₀R_bt — хомуты конструктивно; иначе расчёт s₁ ≤ min(s_max; 0.5h₀; 300 мм) и Q ≤ Q_b + Q_sw.'
+          'Назначение и размеры: опора для полки плиты (шаг подбирают так, чтобы l_y / l_x ≈ 1). Высота h_д ≈ (1/10)·b_пан = 15–20 см; ширина внизу 4–6 см (под 1 каркас), вверху 8–10 см (b_д,ср = 60–80 мм).',
+          'Расчётная схема (Кононов): однопролётная свободно опёртая балка пролётом l_д = b_пан − b_р. Нагрузка с плиты по биссектрисам (45°): обычно треугольная (a\' > b_п, пик q_0 = (g + p)·b_пан) + собств. вес g_св,д = (h_д − h_пл)·b_д,ср·γ_жб·γ_f.',
+          'Сечение — тавр с шириной полки b\'_пол ≈ (1/3)·l_д (проверка оси в полке или ребре → A_0 → η → A_s).',
+          'Армирование: 1 плоский сварной каркас (1–2 рабочих стержня, монтажный d_s ≥ d_sw + 2 мм, хомуты). Если Q ≤ 0.5·b·h_0·R_bt — хомуты конструктивно; иначе расчёт s_1 ≤ min(s_max; 0.5h_0; 300 мм) и Q ≤ Q_b + Q_sw.'
         ],
-        formula: `M = ${f('g<sub>св.д</sub> l<sub>д</sub><sup>2</sup>', '8')} + ${f('q<sub>0</sub> l<sub>д</sub><sup>2</sup>', '12')} &nbsp;|&nbsp; Q = ${f('g<sub>св.д</sub> l<sub>д</sub>', '2')} + ${f('q<sub>0</sub> l<sub>д</sub>', '4')} &nbsp;|&nbsp; b'<sub>пол</sub> ≈ ${f('l<sub>д</sub>', '3')}`,
+        formulas: [
+          fp(`M = ${f('g_св.д · l_д^2', '8')} + ${f('q_0 · l_д^2', '12')}`),
+          fp(`Q = ${f('g_св.д · l_д', '2')} + ${f('q_0 · l_д', '4')}`),
+          fp(`b'_пол ≈ ${f('l_д', '3')}`, 'Полка')
+        ],
         svg: 'slab',
-        draw: 'План плиты с биссектрисами 45° (грузовые треугольники на диафрагму) + однопролётная балка с треугольной нагрузкой q₀ + тавровое сечение.',
-        hook: 'Диафрагма по Кононову: треугольник даёт q₀l²/12 и q₀l/4, полка тавра = 1/3 пролёта, внутри 1 плоский сварной каркас!',
+        draw: 'План плиты с биссектрисами 45° (грузовые треугольники на диафрагму) + однопролётная балка с треугольной нагрузкой q_0 + тавровое сечение.',
+        hook: 'Диафрагма по Кононову: треугольник даёт q_0·l^2/12 и q_0·l/4, полка тавра = 1/3 пролёта, внутри 1 плоский сварной каркас!',
         trick: '💡 <b>Каверза (Кононов):</b> «Зачем ширина ребра внизу 4–6 см, а сверху 8–10 см?» — Технологический уклон граней нужен для лёгкой выемки панели из металлической формы (опалубки)!'
       },
       {
         id: 20, block: 6,
         q: 'Проектирование продольного ребра сборной ребристой плиты перекрытия (по Кононову)',
         points: [
-          'Назначение и размеры: главный несущий элемент панели (2 продольных ребра). Высота h_р = (1/15…1/20)l_пан (округл. до 5 см); ширина внизу 6–8 см, вверху 10–12 см (берут среднюю b_р,ср).',
-          'Расчётная схема: однопролётная свободно опёртая балка пролётом l (между осями прогонов минус 0.5b_пр при опирании сверху, или минус b_пр и ширину полочки при опирании на консоли).',
-          'Нагрузка приводится к равномерной: q_p = (g+p)b_пан/2 + g_св,р. Усилия: M = q_p·l²/8, Q = ±q_p·l/2. Сечение — полутавр с шириной полки b\'_пол = b_пан/2 − 1 см (обычно ось в полке → прямоугольник b\'_пол×h_р → A₀ → η → A_s).',
-          'Конструирование: 1 плоский сварной каркас (1–2 рабочих стержня; при 2 — обрыв одного с запуском ω = Q_тто/(2q_sw)+5d_s), хомуты как в диафрагме; на торцах закладные уголки 120×80×10; монтажные петли из А-I Ø10–12 мм на 1/6 пролёта от торцов.'
+          'Назначение и размеры: главный несущий элемент панели (2 продольных ребра). Высота h_р = (1/15…1/20)·l_пан (округл. до 5 см); ширина внизу 6–8 см, вверху 10–12 см (берут среднюю b_р,ср).',
+          'Расчётная схема: однопролётная свободно опёртая балка пролётом l (между осями прогонов минус 0.5·b_пр при опирании сверху, или минус b_пр и ширину полочки при опирании на консоли).',
+          'Нагрузка приводится к равномерной q_p; усилия M = q_p·l^2 / 8, Q = ±q_p·l / 2. Сечение — полутавр с шириной полки b\'_пол = b_пан/2 − 1 см (обычно ось в полке → прямоугольник b\'_пол × h_р → A_0 → η → A_s).',
+          'Конструирование: 1 плоский сварной каркас (1–2 рабочих стержня; при 2 — обрыв одного с запуском ω = Q_тто/(2q_sw) + 5d_s), хомуты как в диафрагме; на торцах закладные уголки 120×80×10; монтажные петли из А-I Ø10–12 мм на 1/6 пролёта от торцов.'
         ],
-        formula: `q<sub>p</sub> = ${f('(g+p)b<sub>пан</sub>', '2')} + g<sub>св.р</sub> &nbsp;|&nbsp; M = ${f('q<sub>p</sub> l<sup>2</sup>', '8')} &nbsp;|&nbsp; b'<sub>пол</sub> = ${f('b<sub>пан</sub>', '2')} − 1 см`,
+        formulas: [
+          fp(`q_p = ${f('(g + p)·b_пан', '2')} + g_св.р`),
+          fp(`M = ${f('q_p · l^2', '8')}`),
+          fp(`b'_пол = ${f('b_пан', '2')} − 1 см`, 'Полутавр')
+        ],
         svg: 'slab',
-        draw: 'Полутавровое сечение продольного ребра (половина П-панели) + балка M = q_pl²/8 + узел торца с закладным уголком и петлёй.',
-        hook: 'Продольное ребро = половина панели: нагрузка (g+p)b/2, полутавр b/2−1 см, M=ql²/8, уголки на торцах, петли А-I на 1/6!',
+        draw: 'Полутавровое сечение продольного ребра (половина П-панели) + балка M = q_p·l^2 / 8 + узел торца с закладным уголком и петлёй.',
+        hook: 'Продольное ребро = половина панели: нагрузка (g+p)b/2, полутавр b/2 − 1 см, M = ql^2/8, уголки на торцах, петли А-I на 1/6!',
         trick: '💡 <b>Каверза (Кононов):</b> «Зачем на торцах продольных рёбер приваривают стальные уголки 120×80×10?» — Две цели: 1) анкеровка продольной рабочей арматуры на опоре, 2) сварка панели с закладными прогона!'
       },
       {
         id: 21, block: 6,
         q: 'Проектирование неразрезного прогона сборного ребристого перекрытия (по Кононову)',
         points: [
-          'Схема и габариты: многопролётная неразрезная балка, жёстко связанная с колоннами (рама → жёсткость здания). Сечение прямоугольное (из-за −M тавр невыгоден!): h = (1/8…1/12)l, b = (0.4…0.5)h; уточняют h₀ = √(M_гр/(bA₀R_b)) при μ=1.5–2%, проверка h/b=2…2.5 и Q ≤ 0.3R_bbh₀.',
-          'Статический расчёт: сосредоточенные силы G и P от панелей (при >2 в пролёте → распределённые q_пр, p_пр). По таблицам (при разнице пролётов ≤ 10%) строят огибающие эпюры M_max/M_min и Q_max/Q_min (при >5 пролётов — как 5-пролётная). На опоре момент снижают до грани колонны: M_гр = M_оп − |Q|·b_к/2.',
-          'Армирование и эпюра материалов: продольная (внизу по +M, вверху по −M_гр) как прямоугольник с одиночной арматурой; поперечная — плоские сварные каркасы (без отгибов!). Строят ступенчатую эпюру материалов M_a = A_sR_sηh₀ → точки теор. обрыва (ТТО) → запуск стержня за ТТО на ω = Q_тто/(2q_sw) + 5d_s ≥ 20d_s.',
-          'Жёсткий стык над колонной: стыковые накладки/пластины (или стержни) сверху приваривают к закладным прогона на усилие N = M_гр/z (z ≈ 0.85h₀) + зазоры 2–3 см тщательно омоноличивают раствором марки не ниже бетона прогона.'
+          'Схема и габариты: многопролётная неразрезная балка, жёстко связанная с колоннами (рама → жёсткость здания). Сечение прямоугольное (из-за −M тавр невыгоден!): h = (1/8…1/12)l, b = (0.4…0.5)h; уточняют h_0 = √(M_гр/(b·A_0·R_b)) при μ = 1.5–2%, проверка h/b = 2…2.5 и Q ≤ 0.3·R_b·b·h_0.',
+          'Статический расчёт: сосредоточенные силы G и P от панелей (при > 2 в пролёте → распределённые q_пр, p_пр). По таблицам (при разнице пролётов ≤ 10%) строят огибающие эпюры M_max/M_min и Q_max/Q_min (при > 5 пролётов — как 5-пролётная). На опоре момент снижают до грани колонны: M_гр = M_оп − |Q|·b_к / 2.',
+          'Армирование и эпюра материалов: продольная (внизу по +M, вверху по −M_гр) как прямоугольник с одиночной арматурой; поперечная — плоские сварные каркасы (без отгибов!). Строят ступенчатую эпюру материалов M_a = A_s·R_s·η·h_0 → точки теор. обрыва (ТТО) → запуск стержня за ТТО на ω.',
+          'Жёсткий стык над колонной: стыковые накладки/пластины (или стержни) сверху приваривают к закладным прогона на усилие N_стык = M_гр / (0.85·h_0) + зазоры 2–3 см тщательно омоноличивают раствором марки не ниже бетона прогона.'
         ],
-        formula: `M<sub>гр</sub> = M<sub>оп</sub> − |Q|${f('b<sub>к</sub>', '2')} &nbsp;|&nbsp; ω = ${f('Q<sub>тто</sub>', '2 q<sub>sw</sub>')} + 5d<sub>s</sub> ≥ 20d<sub>s</sub> &nbsp;|&nbsp; N<sub>стык</sub> = ${f('M<sub>гр</sub>', '0.85 h<sub>0</sub>')}`,
+        formulas: [
+          fp(`M_гр = M_оп − |Q|·${f('b_к', '2')}`, 'Грань колонны'),
+          fp(`ω = ${f('Q_тто', '2·q_sw')} + 5d_s ≥ 20d_s`, 'Запуск за ТТО'),
+          fp(`N_стык = ${f('M_гр', '0.85·h_0')}`, 'Стык')
+        ],
         svg: 'slab',
         draw: 'Огибающая эпюра M многопролётного прогона + ступенчатая эпюра материалов M_a с ТТО и ω + жёсткий стык с верхней накладкой над колонной.',
-        hook: '5 китов прогона Кононова: Прямоугольник → Огибающие M,Q → M_гр на грани колонны → Эпюра материалов (ТТО + ω) → Жёсткий стык накладками!',
+        hook: '5 китов прогона Кононова: Прямоугольник → Огибающие M, Q → M_гр на грани колонны → Эпюра материалов (ТТО + ω) → Жёсткий стык накладками!',
         trick: '💡 <b>Каверза (Кононов):</b> «Почему при обрыве стержней их нельзя отрезать ровно в точке теоретического обрыва (ТТО)?» — При появлении наклонной трещины момент в наклонном сечении больше, чем в нормальном → нужен запас запуска ω!'
       }
     ];
@@ -1195,16 +1420,16 @@
     const QUIZ = [
       // Q1
       { id: 1, qNum: 1, block: 1, q: 'Во сколько раз примерно армирование растянутой зоны способно повысить несущую способность бетонной балки?', opts: ['В 1.5–2 раза', 'До 20 раз (и сделать разрушение пластичным)', 'Не повышает, только защищает от трещин', 'В 100 раз'], ans: 1, exp: 'Вопрос 1 (Свистунов): неармированная бетонная балка разрушается хрупко при первой трещине; добавление арматуры повышает несущую способность до 20 раз.' },
-      { id: 2, qNum: 1, block: 1, q: 'Какое из перечисленных свойств относится к НЕДОСТАТКАМ железобетонных конструкций?', opts: ['Высокая огнестойкость', 'Экономия стали по сравнению с металлом', 'Большая собственная масса и склонность к трещинообразованию', 'Высокая жёсткость и монолитность'], ans: 2, exp: 'Вопрос 1: главные минусы ЖБ — М-Т-П-С (большая масса 2500 кг/м³, трещины, тепло/звукопроводность, сложность переделки и дороговизна опалубки).' },
+      { id: 2, qNum: 1, block: 1, q: 'Какое из перечисленных свойств относится к НЕДОСТАТКАМ железобетонных конструкций?', opts: ['Высокая огнестойкость', 'Экономия стали по сравнению с металлом', 'Большая собственная масса и склонность к трещинообразованию', 'Высокая жёсткость и монолитность'], ans: 2, exp: 'Вопрос 1: главные минусы ЖБ — М-Т-П-С (большая масса 2500 кг/м^3, трещины, тепло/звукопроводность, сложность переделки и дороговизна опалубки).' },
       // Q2
-      { id: 3, qNum: 2, block: 1, q: 'Почему призменная прочность бетона R_b всегда ниже кубиковой R примерно на 20–30%?', opts: ['Призму испытывают раньше 28 суток', 'У куба трение плит пресса создаёт «эффект обоймы», а в средней части призмы (h/a=4) трения нет', 'В призме больше воды', 'Призма работает на растяжение'], ans: 1, exp: 'Вопрос 2: по принципу Сен-Венана в середине призмы 150×150×600 мм нет стесняющего трения плит пресса, поэтому R_b ≈ (0.7–0.8)R.' },
-      { id: 4, qNum: 2, block: 1, q: 'Какую обеспеченность гарантирует класс бетона по прочности (например, B25)?', opts: ['50% (среднее значение)', '85%', '95% (B = R_m(1 − 1.64·v))', '100%'], ans: 2, exp: 'Вопрос 2 (Недвига): класс бетона назначается с гарантированной обеспеченностью 0.95 по закону Гаусса (α = 1.64).' },
+      { id: 3, qNum: 2, block: 1, q: 'Почему призменная прочность бетона R_b всегда ниже кубиковой R примерно на 20–30%?', opts: ['Призму испытывают раньше 28 суток', 'У куба трение плит пресса создаёт «эффект обоймы», а в средней части призмы (h/a = 4) трения нет', 'В призме больше воды', 'Призма работает на растяжение'], ans: 1, exp: 'Вопрос 2: по принципу Сен-Венана в середине призмы 150×150×600 мм нет стесняющего трения плит пресса, поэтому R_b ≈ (0.7–0.8)·R.' },
+      { id: 4, qNum: 2, block: 1, q: 'Какую обеспеченность гарантирует класс бетона по прочности (например, B25)?', opts: ['50% (среднее значение)', '85%', '95% — по формуле B = R_m(1 − 1.64·v)', '100%'], ans: 2, exp: 'Вопрос 2 (Недвига): класс бетона назначается с гарантированной обеспеченностью 0.95 по закону Гаусса (α = 1.64).' },
       // Q3
-      { id: 5, qNum: 3, block: 1, q: 'При какой относительной деформации сжатия достигается пик R_b и предел ε_b2 на диаграмме σ_b–ε_b тяжёлого бетона?', opts: ['Пик при 0.002 (2‰), предел ε_b2 = 0.0035 (3.5‰)', 'Пик при 0.02, предел 0.05', 'Пик при 0.00015, предел 0.0003', 'Диаграмма строго линейна до разрушения'], ans: 0, exp: 'Вопрос 3: предельная сжимаемость в пике ε_b0 ≈ 0.002, нисходящая ветвь до ε_b2 = 0.0035; предельная растяжимость ε_btu ≈ 1.5·10⁻⁴.' },
-      { id: 6, qNum: 3, block: 1, q: 'Как вычисляется модуль деформации бетона при длительном действии нагрузки E_b,τ?', opts: ['E_b,τ = E_b · (1 + φ_b,cr)', 'E_b,τ = E_b / (1 + φ_b,cr)', 'E_b,τ = 0.42 · E_b', 'E_b,τ = E_b · 2'], ans: 1, exp: 'Вопрос 3: из-за ползучести (φ_b,cr) длительные деформации растут, поэтому модуль деформации снижается: E_b,τ = E_b / (1 + φ_b,cr).' },
+      { id: 5, qNum: 3, block: 1, q: 'При какой относительной деформации сжатия достигается пик R_b и предел ε_b2 на диаграмме σ_b–ε_b тяжёлого бетона?', opts: ['Пик при 0.002 (2‰), предел ε_b2 = 0.0035 (3.5‰)', 'Пик при 0.02, предел 0.05', 'Пик при 0.00015, предел 0.0003', 'Диаграмма строго линейна до разрушения'], ans: 0, exp: 'Вопрос 3: предельная сжимаемость в пике ε_b0 ≈ 0.002, нисходящая ветвь до ε_b2 = 0.0035; предельная растяжимость ε_btu ≈ 1.5·10^-4.' },
+      { id: 6, qNum: 3, block: 1, q: 'Как вычисляется модуль деформации бетона при длительном действии нагрузки E_b,τ?', opts: ['E_b,τ = E_b · (1 + φ_b,cr)', `E_b,τ = ${f('E_b', '1 + φ_b,cr')}`, 'E_b,τ = 0.42 · E_b', 'E_b,τ = 2 · E_b'], ans: 1, exp: `Вопрос 3: из-за ползучести (φ_b,cr) длительные деформации растут, поэтому модуль деформации снижается: E_b,τ = ${f('E_b', '1 + φ_b,cr')}.` },
       // Q4
       { id: 7, qNum: 4, block: 1, q: 'Как ползучесть бетона перераспределяет усилия в центрально сжатой железобетонной колонне при N = const?', opts: ['Бетон догружается, арматура разгружается', 'Арматура догружается (Δσ_sc = ε_cr·E_s), а бетон частично разгружается', 'Усилия не меняются', 'Арматура переходит в растяжение'], ans: 1, exp: 'Вопрос 4 (Габрусенко): бетон «ползёт» во времени, арматура укорачивается вместе с ним и берёт дополнительную сжимающую нагрузку, разгружая бетон.' },
-      { id: 8, qNum: 4, block: 1, q: 'Какое ПОЛОЖИТЕЛЬНОЕ влияние оказывает ползучесть бетона на ЖБК?', opts: ['Увеличивает прогибы балок', 'Увеличивает потери преднапряжения', 'Вызывает релаксацию (сброс) пиковых напряжений от усадки, температуры и осадок опор', 'Повышает массу конструкции'], ans: 2, exp: 'Вопрос 4: плюс ползучести — рассасывание (релаксация) локальных пиков напряжений и перераспределение усилий в стат. неопред. системах.' },
+      { id: 8, qNum: 4, block: 1, q: 'Какое ПОЛОЖИТЕЛЬНОЕ влияние оказывает ползучесть бетона на ЖБК?', opts: ['Увеличивает прогибы балок', 'Увеличивает потери преднапряжения', 'Вызывает релаксацию (сброс) пиковых напряжений от усадки, температуры и осадок опор', 'Повышает массу конструкции'], ans: 2, exp: 'Вопрос 4: плюс ползучести — рассасывание (релаксация) локальных пиков напряжений и перераспределение усилий в статически неопределимых системах.' },
       // Q5
       { id: 9, qNum: 5, block: 1, q: 'Какой из трёх факторов сцепления арматуры с бетоном даёт главный вклад (~70–80%)?', opts: ['Склеивание (адгезия геля)', 'Механическое зацепление выступов периодического профиля за бетон', 'Силы трения при усадке', 'Магнитное притяжение'], ans: 1, exp: 'Вопрос 5: правило З-Т-С — Зацепление (70–80%!), Трение, Склеивание.' },
       { id: 10, qNum: 5, block: 1, q: 'Что показывает число в обозначении класса арматуры (например, А500С)?', opts: ['Диаметр стержня в мм', 'Нормативное сопротивление R_sn в МПа (предел текучести)', 'Модуль упругости в ГПа', 'Процент углерода'], ans: 1, exp: 'Вопрос 5: цифра = нормативное сопротивление (физический или условный предел текучести) в МПа; буква С означает свариваемость.' },
@@ -1217,48 +1442,48 @@
       { id: 14, qNum: 8, block: 2, q: 'Какие значения коэффициентов надёжности γ_f, γ_b, γ_s принимают при расчётах по 2-й группе предельных состояний?', opts: ['Такие же, как для 1-й группы', 'γ_f = 1.0, γ_b = 1.0, γ_s = 1.0 (нормативные нагрузки и сопротивления)', 'γ_b = 1.5, γ_s = 1.3', 'Все умножают на 2'], ans: 1, exp: 'Вопрос 8: 2-я группа ПС (трещины и прогибы) рассчитывается на нормативные нагрузки с R_b,ser = R_bn и R_s,ser = R_sn.' },
       { id: 15, qNum: 8, block: 2, q: 'К какой группе предельных состояний относится проверка недопустимых прогибов и ширины раскрытия трещин?', opts: ['К 1-й группе (несущая способность)', 'Ко 2-й группе (пригодность к нормальной эксплуатации)', 'К особым предельным состояниям', 'Не относится к МПС'], ans: 1, exp: 'Вопрос 8: 1-я группа — прочность и устойчивость (авария); 2-я группа — трещины, прогибы, колебания (нормальная эксплуатация).' },
       // Q9
-      { id: 16, qNum: 9, block: 3, q: 'Как изменится граничная относительная высота сжатой зоны ξ_R при переходе на более высокий класс арматуры (например, с А400 на А600)?', opts: ['Увеличится', 'Уменьшится', 'Не изменится', 'Станет равна 1'], ans: 1, exp: 'Вопрос 9 (Габрусенко): ξ_R = 0.8/(1 + ε_s,el/ε_b2). Выше класс стали → больше ε_s,el в знаменателе → ξ_R уменьшается!' },
-      { id: 17, qNum: 9, block: 3, q: 'При подборе одиночной арматуры балки получили A₀ = M/(R_b·b·h₀²) > A_0R. Что нужно сделать?', opts: ['Просто уменьшить A_s', 'Увеличить сечение, повысить класс бетона или перейти к двойному армированию', 'Уменьшить защитный слой a до 0', 'Считать как тавр с полкой внизу'], ans: 1, exp: 'Вопрос 9: A₀ > A_0R означает, что сжатого бетона не хватает (переармирование) — нужно усилить сжатую зону или увеличить габариты.' },
+      { id: 16, qNum: 9, block: 3, q: 'Как изменится граничная относительная высота сжатой зоны ξ_R при переходе на более высокий класс арматуры (например, с А400 на А600)?', opts: ['Увеличится', 'Уменьшится', 'Не изменится', 'Станет равна 1'], ans: 1, exp: `Вопрос 9 (Габрусенко): ξ_R = ${f('0.8', '1 + ε_s,el / ε_b2')}. Выше класс стали → больше ε_s,el в знаменателе → ξ_R уменьшается!` },
+      { id: 17, qNum: 9, block: 3, q: `При подборе одиночной арматуры балки получили A_0 = ${f('M', 'R_b · b · h_0^2')} > A_0R. Что нужно сделать?`, opts: ['Просто уменьшить A_s', 'Увеличить сечение, повысить класс бетона или перейти к двойному армированию', 'Уменьшить защитный слой a до 0', 'Считать как тавр с полкой внизу'], ans: 1, exp: 'Вопрос 9: A_0 > A_0R означает, что сжатого бетона не хватает (переармирование) — нужно усилить сжатую зону или увеличить габариты.' },
       // Q10
-      { id: 18, qNum: 10, block: 3, q: 'Какое условие проверки прочности используют для балки с двойной арматурой, если получилось x < 2a\'?', opts: ['M ≤ R_b·b·x(h₀−0.5x)', 'M ≤ R_s·A_s·(h₀ − a\') (момент относительно ЦТ сжатой арматуры A_s\')', 'Балка автоматически разрушается', 'Подставляют x = ξ_R·h₀'], ans: 1, exp: 'Вопрос 10: при x < 2a\' сжатая арматура недогружена (σ_sc < R_sc), поэтому берут уравнение моментов относительно A_s\'.' },
-      { id: 19, qNum: 10, block: 3, q: 'При какой высоте сжатой зоны x достигается минимальный суммарный расход стали (A_s + A_s\') в балке с двойной арматурой?', opts: ['При x = 0', 'При x = 2a\'', 'При x = ξ_R·h₀ (максимальное использование бетона A_0R)', 'При x = h₀'], ans: 2, exp: 'Вопрос 10 (Габрусенко и Недвига): бетон загружают на максимум A_0R (x = ξ_R·h₀), а остаток ΔM отдают паре A_s\' и A_s.' },
+      { id: 18, qNum: 10, block: 3, q: 'Какое условие проверки прочности используют для балки с двойной арматурой, если получилось x < 2a\'?', opts: ['M ≤ R_b · b · x · (h_0 − 0.5x)', 'M ≤ R_s · A_s · (h_0 − a\') — момент относительно ЦТ сжатой арматуры A_s\'', 'Балка автоматически разрушается', 'Подставляют x = ξ_R · h_0'], ans: 1, exp: 'Вопрос 10: при x < 2a\' сжатая арматура недогружена (σ_sc < R_sc), поэтому берут уравнение моментов относительно A_s\'.' },
+      { id: 19, qNum: 10, block: 3, q: 'При какой высоте сжатой зоны x достигается минимальный суммарный расход стали (A_s + A_s\') в балке с двойной арматурой?', opts: ['При x = 0', 'При x = 2a\'', 'При x = ξ_R · h_0 (максимальное использование бетона A_0R)', 'При x = h_0'], ans: 2, exp: 'Вопрос 10 (Габрусенко и Недвига): бетон загружают на максимум A_0R (x = ξ_R·h_0), а остаток ΔM отдают паре A_s\' и A_s.' },
       // Q11
       { id: 20, qNum: 11, block: 3, q: 'Как рассчитывают тавровую балку, если её полка расположена в РАСТЯНУТОЙ зоне?', opts: ['По 1-му случаю тавра шириной b\'_f', 'По 2-му случаю тавра', 'Как прямоугольное сечение шириной ребра b (растянутая полка выключена трещинами)', 'Как внецентренно сжатый элемент'], ans: 2, exp: 'Вопрос 11: бетон в растянутой зоне не работает — полка учитывается ТОЛЬКО если она находится в сжатой зоне!' },
-      { id: 21, qNum: 11, block: 3, q: 'По какому условию при подборе арматуры тавровой балки определяют 1-й случай (нейтральная ось в полке)?', opts: ['M ≤ R_b · b\'_f · h\'_f · (h₀ − 0.5h\'_f)', 'M > R_b · b\'_f · h\'_f · (h₀ − 0.5h\'_f)', 'b\'_f ≤ b', 'Q ≤ 0.3·R_b·b·h₀'], ans: 0, exp: 'Вопрос 11: если внешний момент M не превышает момент полностью сжатой полки M_f, то x ≤ h\'_f (ось в полке → прямоугольник шириной b\'_f).' },
+      { id: 21, qNum: 11, block: 3, q: 'По какому условию при подборе арматуры тавровой балки определяют 1-й случай (нейтральная ось в полке)?', opts: ['M ≤ R_b · b\'_f · h\'_f · (h_0 − 0.5·h\'_f)', 'M > R_b · b\'_f · h\'_f · (h_0 − 0.5·h\'_f)', 'b\'_f ≤ b', 'Q ≤ 0.3 · R_b · b · h_0'], ans: 0, exp: 'Вопрос 11: если внешний момент M не превышает момент полностью сжатой полки M_f, то x ≤ h\'_f (ось в полке → прямоугольник шириной b\'_f).' },
       // Q12
-      { id: 22, qNum: 12, block: 4, q: 'Не выполняется проверка по наклонной сжатой полосе Q ≤ 0.3·R_b·b·h₀. Какое решение ПРАВИЛЬНОЕ?', opts: ['Поставить хомуты в 2 раза чаще', 'Увеличить диаметр хомутов', 'Увеличить размеры сечения (b, h₀) или повысить класс бетона B', 'Добавить продольную арматуру A_s'], ans: 2, exp: 'Вопрос 12: условие Q ≤ 0.3·R_b·b·h₀ проверяет раздавливание самого бетона стенки между наклонными трещинами — хомуты здесь не помогут!' },
+      { id: 22, qNum: 12, block: 4, q: 'Не выполняется проверка по наклонной сжатой полосе Q ≤ 0.3 · R_b · b · h_0. Какое решение ПРАВИЛЬНОЕ?', opts: ['Поставить хомуты в 2 раза чаще', 'Увеличить диаметр хомутов', 'Увеличить размеры сечения (b, h_0) или повысить класс бетона B', 'Добавить продольную арматуру A_s'], ans: 2, exp: 'Вопрос 12: условие Q ≤ 0.3·R_b·b·h_0 проверяет раздавливание самого бетона стенки между наклонными трещинами — хомуты здесь не помогут!' },
       // Q13
-      { id: 23, qNum: 13, block: 4, q: 'Каковы нижняя и верхняя границы усилия Q_b, воспринимаемого бетоном в наклонном сечении?', opts: ['0.1…1.0 R_bt·b·h₀', '0.5·R_bt·b·h₀ ≤ Q_b ≤ 2.5·R_bt·b·h₀', '1.0…3.0 R_bt·b·h₀', '0.3…1.5 R_b·b·h₀'], ans: 1, exp: 'Вопрос 13: запомни тройку для Q_b — формула 1.5·R_bt·b·h₀²/c, минимум 0.5·R_bt·b·h₀, максимум 2.5·R_bt·b·h₀.' },
-      { id: 24, qNum: 13, block: 4, q: 'Каков максимальный шаг расчётных хомутов s₁ у опор балки (по СП 63, Недвиге и Кононову)?', opts: ['s₁ ≤ 0.75h₀ и ≤ 500 мм', 's₁ ≤ 0.5h₀, ≤ 300 мм и ≤ s_max = R_bt·b·h₀²/Q', 's₁ ≤ h₀ и ≤ 600 мм', 'Шаг хомутов не ограничен'], ans: 1, exp: 'Вопрос 13: на участках с расчётными хомутами s₁ ≤ min(0.5h₀; 300 мм; R_bt·b·h₀²/Q); в пролёте (конструктивные) ≤ 0.75h₀ и ≤ 500 мм.' },
+      { id: 23, qNum: 13, block: 4, q: 'Каковы нижняя и верхняя границы усилия Q_b, воспринимаемого бетоном в наклонном сечении?', opts: ['0.1 · R_bt·b·h_0 ≤ Q_b ≤ 1.0 · R_bt·b·h_0', '0.5 · R_bt·b·h_0 ≤ Q_b ≤ 2.5 · R_bt·b·h_0', '1.0 · R_bt·b·h_0 ≤ Q_b ≤ 3.0 · R_bt·b·h_0', '0.3 · R_b·b·h_0 ≤ Q_b ≤ 1.5 · R_b·b·h_0'], ans: 1, exp: `Вопрос 13: запомни тройку для Q_b — формула ${f('1.5·R_bt·b·h_0^2', 'c')}, минимум 0.5·R_bt·b·h_0, максимум 2.5·R_bt·b·h_0.` },
+      { id: 24, qNum: 13, block: 4, q: 'Каков максимальный шаг расчётных хомутов s_1 у опор балки (по СП 63, Недвиге и Кононову)?', opts: ['s_1 ≤ 0.75·h_0 и ≤ 500 мм', `s_1 ≤ 0.5·h_0, ≤ 300 мм и ≤ s_max = ${f('R_bt · b · h_0^2', 'Q')}`, 's_1 ≤ h_0 и ≤ 600 мм', 'Шаг хомутов не ограничен'], ans: 1, exp: `Вопрос 13: на участках с расчётными хомутами s_1 ≤ min(0.5h_0; 300 мм; ${f('R_bt·b·h_0^2', 'Q')}); в пролёте (конструктивные) ≤ 0.75h_0 и ≤ 500 мм.` },
       // Q14
-      { id: 25, qNum: 14, block: 4, q: 'Чему равен коэффициент γ в формуле W_pl = γ·W_red при расчёте по образованию трещин для прямоугольного сечения?', opts: ['γ = 1.0', 'γ = 1.3', 'γ = 0.75', 'γ = 2.5'], ans: 1, exp: 'Вопрос 14 (Лекция 12 С.Д.А.): для прямоугольного и таврового (с полкой в сжатой зоне) сечений γ = 1.3 (учёт пластики растянутого бетона).' },
+      { id: 25, qNum: 14, block: 4, q: 'Чему равен коэффициент γ в формуле W_pl = γ · W_red при расчёте по образованию трещин для прямоугольного сечения?', opts: ['γ = 1.0', 'γ = 1.3', 'γ = 0.75', 'γ = 2.5'], ans: 1, exp: 'Вопрос 14 (Лекция 12 С.Д.А.): для прямоугольного и таврового (с полкой в сжатой зоне) сечений γ = 1.3 (учёт пластики растянутого бетона).' },
       // Q15
-      { id: 26, qNum: 15, block: 4, q: 'Как эффективнее всего уменьшить ширину раскрытия трещин a_crc БЕЗ увеличения площади арматуры A_s?', opts: ['Заменить несколько тонких стержней на один толстый', 'Заменить толстые стержни на большее число тонких (уменьшить d_s) и взять периодический профиль (φ₂=0.5)', 'Использовать гладкую сталь А240', 'Уменьшить высоту сечения h₀'], ans: 1, exp: 'Вопрос 15: l_s пропорционально диаметру d_s, а периодический профиль снижает φ₂ с 0.8 до 0.5 — трещины становятся чаще, но намного уже!' },
+      { id: 26, qNum: 15, block: 4, q: 'Как эффективнее всего уменьшить ширину раскрытия трещин a_crc БЕЗ увеличения площади арматуры A_s?', opts: ['Заменить несколько тонких стержней на один толстый', 'Заменить толстые стержни на большее число тонких (уменьшить d_s) и взять периодический профиль (φ_2 = 0.5)', 'Использовать гладкую сталь А240', 'Уменьшить высоту сечения h_0'], ans: 1, exp: 'Вопрос 15: шаг трещин l_s пропорционален диаметру d_s, а периодический профиль снижает φ_2 с 0.8 до 0.5 — трещины становятся чаще, но намного уже!' },
       // Q16
-      { id: 27, qNum: 16, block: 5, q: 'При какой гибкости прямоугольного внецентренно сжатого элемента можно НЕ учитывать прогиб (принимать η = 1)?', opts: ['При l₀/h ≤ 4 (или l₀/i ≤ 14)', 'При l₀/h ≤ 20', 'При любом l₀/h', 'Только при l₀ = 0'], ans: 0, exp: 'Вопрос 16 (Габрусенко и С.Д.А.): при l₀/h ≤ 4 элемент короткий и прогиб не влияет (η = 1); при большей гибкости e₀ умножают на η = 1/(1 − N/N_cr).' },
+      { id: 27, qNum: 16, block: 5, q: 'При какой гибкости прямоугольного внецентренно сжатого элемента можно НЕ учитывать прогиб (принимать η = 1)?', opts: ['При l_0/h ≤ 4 (или l_0/i ≤ 14)', 'При l_0/h ≤ 20', 'При любом l_0/h', 'Только при l_0 = 0'], ans: 0, exp: `Вопрос 16 (Габрусенко и С.Д.А.): при l_0/h ≤ 4 элемент короткий и прогиб не влияет (η = 1); при большей гибкости e_0 умножают на η = ${f('1', '1 − N/N_cr')}.` },
       // Q17
-      { id: 28, qNum: 17, block: 5, q: 'Чему равна высота сжатой зоны x при внецентренном сжатии (1-й случай, ξ ≤ ξ_R) с симметричной арматурой A_s = A_s\' (R_s = R_sc)?', opts: ['x = M / (R_b·b·h₀)', 'x = N / (R_b·b)', 'x = h₀ / 2', 'x = ξ_R · h₀'], ans: 1, exp: 'Вопрос 17 (Лекция 10 С.Д.А.): в ΣN = 0 слагаемые +R_sc·A_s\' и −R_s·A_s взаимно сокращаются, остаётся N = R_b·b·x ⇒ x = N/(R_b·b)!' },
+      { id: 28, qNum: 17, block: 5, q: 'Чему равна высота сжатой зоны x при внецентренном сжатии (1-й случай, ξ ≤ ξ_R) с симметричной арматурой A_s = A_s\' (R_s = R_sc)?', opts: [`x = ${f('M', 'R_b · b · h_0')}`, `x = ${f('N', 'R_b · b')}`, `x = ${f('h_0', '2')}`, 'x = ξ_R · h_0'], ans: 1, exp: `Вопрос 17 (Лекция 10 С.Д.А.): в ΣN = 0 слагаемые +R_sc·A_s' и −R_s·A_s взаимно сокращаются, остаётся N = R_b·b·x ⇒ x = ${f('N', 'R_b·b')}!` },
       // Q18
-      { id: 29, qNum: 18, block: 5, q: 'С чего по Лекции 10 С.Д.А. начинают подбор арматуры во 2-м случае внецентренного сжатия (малые эксцентриситеты, ξ > ξ_R)?', opts: ['С проверки прочности чисто бетонного сечения N ≤ b(h − 2e₀η)R_b', 'С расчёта хомутов на сдвиг', 'С формулы x = N/(R_b·b)', 'Сразу ставят максимальное армирование 3%'], ans: 0, exp: 'Вопрос 18 (Лекция 10 С.Д.А.): сначала проверяют, справится ли голый бетон N ≤ b(h−2e₀η)R_b — если да, то арматуру ставят конструктивно (A_s,min)!' },
+      { id: 29, qNum: 18, block: 5, q: 'С чего по Лекции 10 С.Д.А. начинают подбор арматуры во 2-м случае внецентренного сжатия (малые эксцентриситеты, ξ > ξ_R)?', opts: ['С проверки прочности чисто бетонного сечения N ≤ b(h − 2e_0·η)·R_b', 'С расчёта хомутов на сдвиг', `С формулы x = ${f('N', 'R_b · b')}`, 'Сразу ставят максимальное армирование 3%'], ans: 0, exp: 'Вопрос 18 (Лекция 10 С.Д.А.): сначала проверяют, справится ли голый бетон N ≤ b(h − 2e_0·η)R_b — если да, то арматуру ставят конструктивно (A_s,min)!' },
       // Q19
-      { id: 30, qNum: 19, block: 6, q: 'По какой формуле (по Кононову) находят момент M в промежуточной диафрагме при треугольной нагрузке q₀ с плиты?', opts: ['M = q₀·l_д² / 8', 'M = g_св,д·l_д²/8 + q₀·l_д²/12', 'M = q₀·l_д² / 24', 'M = q₀·l_д / 4'], ans: 1, exp: 'Вопрос 19 (Кононов, ф-ла 13): собственный вес равномерный (g·l²/8), а треугольная нагрузка от плиты в середине пролёта даёт q₀·l_д²/12!' },
+      { id: 30, qNum: 19, block: 6, q: 'По какой формуле (по Кононову) находят момент M в промежуточной диафрагме при треугольной нагрузке q_0 с плиты?', opts: [`M = ${f('q_0 · l_д^2', '8')}`, `M = ${f('g_св.д · l_д^2', '8')} + ${f('q_0 · l_д^2', '12')}`, `M = ${f('q_0 · l_д^2', '24')}`, `M = ${f('q_0 · l_д', '4')}`], ans: 1, exp: `Вопрос 19 (Кононов, ф-ла 13): собственный вес равномерный (${f('g·l^2', '8')}), а треугольная нагрузка от плиты в середине пролёта даёт ${f('q_0·l_д^2', '12')}!` },
       // Q20
-      { id: 31, qNum: 20, block: 6, q: 'Каким расчётным сечением и с какой шириной полки (по Кононову) считают продольное ребро сборной ребристой плиты?', opts: ['Прямоугольным шириной 10 см', 'Полутавром с шириной полки b\'_пол = b_пан/2 − 1 см (полка в сжатой зоне)', 'Двутавром', 'Тавром с полкой внизу'], ans: 1, exp: 'Вопрос 20 (Кононов): продольное ребро — это половина П-панели, поэтому его расчётное сечение — полутавр с полкой b\'_пол = b_пан/2 − 1 см!' },
+      { id: 31, qNum: 20, block: 6, q: 'Каким расчётным сечением и с какой шириной полки (по Кононову) считают продольное ребро сборной ребристой плиты?', opts: ['Прямоугольным шириной 10 см', `Полутавром с шириной полки b'_пол = ${f('b_пан', '2')} − 1 см (полка в сжатой зоне)`, 'Двутавром', 'Тавром с полкой внизу'], ans: 1, exp: `Вопрос 20 (Кононов): продольное ребро — это половина П-панели, поэтому его расчётное сечение — полутавр с полкой b'_пол = ${f('b_пан', '2')} − 1 см!` },
       // Q21
-      { id: 32, qNum: 21, block: 6, q: 'На какую длину ω (по Кононову) нужно завести обрываемый стержень прогона за точку теоретического обрыва (ТТО)?', opts: ['Обрывают ровно в ТТО (ω = 0)', 'ω = Q_тто/(2·q_sw) + 5d_s (и не менее 20d_s)', 'ω = 5d_s', 'ω = 0.5·l пролёта'], ans: 1, exp: 'Вопрос 21 (Кононов, ф-ла 38): для прочности наклонного сечения на момент стержень заводят за ТТО на ω = Q_тто/(2q_sw) + 5d_s ≥ 20d_s!' }
+      { id: 32, qNum: 21, block: 6, q: 'На какую длину ω (по Кононову) нужно завести обрываемый стержень прогона за точку теоретического обрыва (ТТО)?', opts: ['Обрывают ровно в ТТО (ω = 0)', `ω = ${f('Q_тто', '2 · q_sw')} + 5d_s (и не менее 20d_s)`, 'ω = 5d_s', 'ω = 0.5·l пролёта'], ans: 1, exp: `Вопрос 21 (Кононов, ф-ла 38): для прочности наклонного сечения на момент стержень заводят за ТТО на ω = ${f('Q_тто', '2q_sw')} + 5d_s ≥ 20d_s!` }
     ];
 
     const FAQS = [
       { q: '1. Почему при центральном сжатии эпюра σ прямолинейна, а при изгибе — криволинейна?', a: 'По гипотезе плоских сечений линейно распределены ДЕФОРМАЦИИ ε. При центральном сжатии ε одинаковы по сечению → σ везде равны. При изгибе ε меняется линейно от нуля до ε_b, а зависимость σ–ε у бетона криволинейная → эпюра σ повторяет её кривизну.' },
       { q: '2. Зачем нужна граничная высота сжатой зоны ξ_R?', a: 'При x = x_R сжатый бетон (R_b) и растянутая сталь (R_s) достигают предела ОДНОВРЕМЕННО. Если x > x_R — бетон раздробится хрупко, а дорогая сталь не успеет доработать до текучести.' },
-      { q: '3. Почему ξ_R уменьшается при повышении и класса стали, и класса бетона?', a: 'Выше класс стали → больше её предельная упругая деформация ε_s,el. Выше класс бетона → он более хрупкий, меньше его ε_bu. В обоих случаях в формуле ξ_R = 0.8/(1 + ε_s,el/ε_bu) дробь растёт, и ξ_R падает.' },
+      { q: '3. Почему ξ_R уменьшается при повышении и класса стали, и класса бетона?', a: `Выше класс стали → больше её предельная упругая деформация ε_s,el. Выше класс бетона → он более хрупкий, меньше его ε_bu. В обоих случаях в формуле ξ_R = ${f('0.8', '1 + ε_s,el / ε_bu')} дробь растёт, и ξ_R падает.` },
       { q: '4. Зачем ограничивают ширину свесов сжатой полки тавра b\'_f?', a: 'Из-за депланации (искривления) сечения края широкой тонкой полки сжимаются слабее, чем зона у ребра. В расчёте ширину полки искусственно сужают до b\'_f, но зато принимают по ней равномерное напряжение R_b.' },
       { q: '5. Почему в изгибе 2-й случай (ξ > ξ_R) невыгоден, а во внецентренном сжатии — предпочтителен?', a: 'В балке 2-й случай означает переармирование и недогрузку растянутой стали. В колонне главная задача — нести сжимающую силу N: чем больше сжатая зона бетона, тем выше несущая способность N_u.' },
-      { q: '6. Почему нельзя рассчитывать колонну на чисто центральное сжатие (e₀ = 0)?', a: 'Из-за неточностей монтажа и неоднородности бетона всегда есть случайный эксцентриситет e_a = max(l/600; h/30; 10 мм). При сжатии даже малый перекос вызывает прогиб и потерю устойчивости (а при растяжении, наоборот, стержень выпрямляется!).' },
+      { q: '6. Почему нельзя рассчитывать колонну на чисто центральное сжатие (e_0 = 0)?', a: 'Из-за неточностей монтажа и неоднородности бетона всегда есть случайный эксцентриситет e_a = max(l/600; h/30; 10 мм). При сжатии даже малый перекос вызывает прогиб и потерю устойчивости (а при растяжении, наоборот, стержень выпрямляется!).' },
       { q: '7. Зачем хомуты в колоннах, если поперечная сила Q мала?', a: 'Под нагрузкой сжатые продольные стержни стремятся выпучиться наружу и оторвать защитный слой бетона. Хомуты с шагом ≤ 15d_s (вязаные) / 20d_s (сварные) удерживают их от потери устойчивости.' },
       { q: '8. Почему пластичность растянутого бетона повышает момент образования трещин M_crc?', a: 'Перед трещиной эпюра в растянутом бетоне выравнивается от треугольника к трапеции/прямоугольнику (коэффициент γ = 1.3 для прямоугольника), что даёт большее внутреннее усилие и больший момент до разрыва.' },
       { q: '9. Почему высокопрочную арматуру не ставят в обычные (не преднапряжённые) балки?', a: 'Из-за огромных рабочих напряжений σ_s трещины a_crc раскроются в 2–3 раза шире допустимых 0.3–0.4 мм, а ξ_R станет слишком малым. Преднапряжение вычитает σ_sp из σ_s и решает обе проблемы!' },
-      { q: '10. Почему в неразрезном прогоне по Кононову берут момент у грани колонны M_гр, а не по оси?', a: 'Над телом жёсткой колонны прогон защемлён и его сечение фактически имеет огромную высоту (вместе с колонной), поэтому разрушение и раскрытие трещин происходят именно по грани колонны: M_гр = M_оп − |Q|·b_к/2.' }
+      { q: '10. Почему в неразрезном прогоне по Кононову берут момент у грани колонны M_гр, а не по оси?', a: `Над телом жёсткой колонны прогон защемлён и его сечение фактически имеет огромную высоту (вместе с колонной), поэтому разрушение и раскрытие трещин происходят именно по грани колонны: M_гр = M_оп − |Q|·${f('b_к', '2')}.` }
     ];
 
     const CHECKLIST = [
@@ -1288,6 +1513,7 @@
 
     // Quiz state
     let qDeck = [], qPos = 0, qScore = 0, qLock = false, qLastMode = 'all';
+    const OPT_LETTERS = ['А', 'Б', 'В', 'Г'];
 
     // Theme
     if (localStorage.getItem(LS_THM) === 'light') document.documentElement.classList.add('light');
@@ -1384,13 +1610,13 @@
       stEl.className = `status-pill ${map[st][1]}`;
 
       document.getElementById('c-num').textContent = `Вопрос ${c.id} из 21`;
-      document.getElementById('c-title').textContent = `${c.id}. ${c.q}`;
-      document.getElementById('c-title-small').textContent = `${c.id}. ${c.q}`;
-      document.getElementById('c-points').innerHTML = c.points.map(p => `<li>${p}</li>`).join('');
-      document.getElementById('c-formula').innerHTML = c.formula;
-      document.getElementById('c-draw').innerHTML = c.draw;
-      document.getElementById('c-hook').innerHTML = c.hook;
-      document.getElementById('c-trick').innerHTML = c.trick;
+      document.getElementById('c-title').innerHTML = `${c.id}. ${fmtMath(c.q)}`;
+      document.getElementById('c-title-small').innerHTML = `${c.id}. ${fmtMath(c.q)}`;
+      document.getElementById('c-points').innerHTML = c.points.map(p => `<li>${fmtMath(p)}</li>`).join('');
+      document.getElementById('c-formula').innerHTML = c.formulas.join('');
+      document.getElementById('c-draw').innerHTML = fmtMath(c.draw);
+      document.getElementById('c-hook').innerHTML = fmtMath(c.hook);
+      document.getElementById('c-trick').innerHTML = fmtMath(c.trick);
 
       const svgW = document.getElementById('c-svg-wrap');
       if (c.svg && SVGS[c.svg]) {
@@ -1496,12 +1722,17 @@
       document.getElementById('q-prog').textContent = `Вопрос ${qPos + 1} / ${qDeck.length}`;
       document.getElementById('q-score').textContent = `Счёт: ${qScore}`;
       document.getElementById('q-ref').textContent = `Билетный вопрос №${item.qNum} · Блок ${item.block}`;
-      document.getElementById('q-text').textContent = item.q;
+      document.getElementById('q-text').innerHTML = fmtMath(item.q);
       document.getElementById('q-fb').classList.add('hidden');
       document.getElementById('q-next').classList.add('hidden');
 
       const opts = document.getElementById('q-opts');
-      opts.innerHTML = item.opts.map((o, i) => `<button class="opt-btn" data-i="${i}">${o}</button>`).join('');
+      opts.innerHTML = item.opts.map((o, i) => `
+        <button class="opt-btn" data-i="${i}">
+          <span class="opt-letter">${OPT_LETTERS[i]}</span>
+          <span class="opt-body">${fmtMath(o)}</span>
+        </button>
+      `).join('');
       opts.querySelectorAll('.opt-btn').forEach(btn => {
         btn.onclick = () => {
           if (qLock) return;
@@ -1519,7 +1750,7 @@
             else b.classList.add('dim');
           });
           const fb = document.getElementById('q-fb');
-          fb.innerHTML = `<b style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✓ Верно!' : '✕ Неверно.'}</b> ${item.exp}`;
+          fb.innerHTML = `<b style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✓ Верно!' : '✕ Неверно.'}</b> ${fmtMath(item.exp)}`;
           fb.classList.remove('hidden');
           document.getElementById('q-score').textContent = `Счёт: ${qScore}`;
           document.getElementById('q-next').classList.remove('hidden');
@@ -1556,11 +1787,11 @@
       document.getElementById('cheat-list').innerHTML = items.map(c => `
         <div class="cheat-item">
           <div style="display:flex;justify-content:space-between;gap:8px;align-items:start;">
-            <h4>${c.id}. ${c.q}</h4>
+            <h4>${c.id}. ${fmtMath(c.q)}</h4>
             <span class="badge">Бл. ${c.block}</span>
           </div>
-          <div class="formula-box" style="margin-bottom:8px;">${c.formula}</div>
-          <div style="font-size:12.5px;color:var(--muted);"><b style="color:var(--text);">Якорь:</b> ${c.hook}</div>
+          <div class="formula-grid" style="margin-bottom:9px;">${c.formulas.join('')}</div>
+          <div style="font-size:12.8px;color:var(--muted);line-height:1.5;"><b style="color:var(--text);">Якорь:</b> ${fmtMath(c.hook)}</div>
         </div>
       `).join('') || `<p style="text-align:center;color:var(--muted);font-size:13px;">Ничего не найдено</p>`;
     }
@@ -1568,8 +1799,8 @@
 
     document.getElementById('faq-list').innerHTML = FAQS.map(x => `
       <details class="acc">
-        <summary>${x.q}</summary>
-        <p>${x.a}</p>
+        <summary><span>${fmtMath(x.q)}</span></summary>
+        <p>${fmtMath(x.a)}</p>
       </details>
     `).join('');
 
