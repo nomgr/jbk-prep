@@ -824,9 +824,9 @@
             <b>🔀 Реальный СПбПУ (вперемешку)</b>
             <span>89 официальных вопросов вразброс</span>
           </button>
-          <button class="mode-card" data-qmode="real_blitz20">
-            <b>⚡ Блиц-20 (Реальный СПбПУ)</b>
-            <span>20 случайных как на реальной сдаче</span>
+          <button class="mode-card" data-qmode="real_blitz30">
+            <b>⚡ Блиц-30 (Реальный СПбПУ)</b>
+            <span>30 случайных как на реальной сдаче</span>
           </button>
           <button class="mode-card" data-qmode="mistakes" style="border-color:rgba(251,113,133,0.45);background:var(--bad-bg);">
             <b>🩹 Проработка ошибок</b>
@@ -847,8 +847,8 @@
             <span>Реальный СПбПУ + клоны + 21 тема</span>
           </button>
           <button class="mode-card" data-qmode="blitz">
-            <b>🎲 Случайный блиц-10</b>
-            <span>10 вопросов из всего банка</span>
+            <b>🎲 Случайный блиц-30</b>
+            <span>30 вопросов из всего банка</span>
           </button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
@@ -933,9 +933,9 @@
             <b>🔀 Вперемешку (100)</b>
             <span>Случайный порядок как на экзамене</span>
           </button>
-          <button class="mode-card" data-qzmode="blitz20">
-            <b>⚡ Блиц-20 Quizlet</b>
-            <span>20 случайных вопросов за 5 мин</span>
+          <button class="mode-card" data-qzmode="blitz30">
+            <b>⚡ Блиц-30 Quizlet</b>
+            <span>30 случайных вопросов</span>
           </button>
           <button class="mode-card" data-qzmode="mistakes" style="border-color:rgba(251,113,133,0.45);background:var(--bad-bg);">
             <b>🩹 Проработка ошибок</b>
@@ -1817,8 +1817,25 @@
     let flipped = false;
 
     // Quiz state
-    let qDeck = [], qPos = 0, qScore = 0, qLock = false, qLastMode = 'all';
-    const OPT_LETTERS = ['А', 'Б', 'В', 'Г'];
+    let qDeck = [], qPos = 0, qScore = 0, qLock = false, qLastMode = 'all', qCurrent = null;
+    const OPT_LETTERS = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function withShuffledOpts(item) {
+      const idxs = shuffleArr(item.opts.map((_, i) => i));
+      const opts = idxs.map(i => item.opts[i]);
+      const ans = item.multi
+        ? item.ans.map(oldIdx => idxs.indexOf(oldIdx))
+        : idxs.indexOf(item.ans);
+      return { ...item, opts, ans };
+    }
 
     // Theme
     if (localStorage.getItem(LS_THM) === 'light') document.documentElement.classList.add('light');
@@ -2063,19 +2080,19 @@
       qIsDrill = (mode === 'mistakes' || mode === 'session_errors');
       let pool = [...QUIZ];
       if (mode === 'real') pool = pool.filter(x => x.real);
-      else if (mode === 'real_shuffle') pool = pool.filter(x => x.real).sort(() => Math.random() - 0.5);
-      else if (mode === 'real_blitz20') pool = pool.filter(x => x.real).sort(() => Math.random() - 0.5).slice(0, 20);
-      else if (mode === 'moodle') pool = pool.filter(x => x.moodle).sort(() => Math.random() - 0.5);
-      else if (mode === 'blitz') pool = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+      else if (mode === 'real_shuffle') pool = shuffleArr(pool.filter(x => x.real));
+      else if (mode === 'real_blitz30') pool = shuffleArr(pool.filter(x => x.real)).slice(0, 30);
+      else if (mode === 'moodle') pool = shuffleArr(pool.filter(x => x.moodle));
+      else if (mode === 'blitz') pool = shuffleArr(pool).slice(0, 30);
       else if (mode === 'session_errors' && customIds && customIds.length) {
         const setIds = new Set(customIds);
-        pool = pool.filter(x => setIds.has(x.id)).sort(() => Math.random() - 0.5);
+        pool = shuffleArr(pool.filter(x => setIds.has(x.id)));
       } else if (mode === 'mistakes') {
-        pool = pool.filter(x => mistakes.has(x.id)).sort(() => Math.random() - 0.5);
+        pool = shuffleArr(pool.filter(x => mistakes.has(x.id)));
         if (!pool.length) { alert('Ошибок пока нет! Сначала пройди Реальный тест СПбПУ или отметь сложные кнопкой «📌 На повтор».'); return; }
       } else if (mode === 'b6') pool = pool.filter(x => x.block === 6);
       else if (mode.startsWith('block_')) pool = pool.filter(x => x.block === Number(mode.split('_')[1]));
-      else pool = pool.sort(() => Math.random() - 0.5);
+      else pool = shuffleArr(pool);
 
       qDeck = pool; qInitialLen = pool.length; qPos = 0; qScore = 0; qLock = false; qSessionErrors = [];
       document.getElementById('quiz-menu').classList.add('hidden');
@@ -2098,7 +2115,8 @@
       syncQPinBtn(item.id);
     }
     function renderQuizQ() {
-      const item = qDeck[qPos];
+      const item = withShuffledOpts(qDeck[qPos]);
+      qCurrent = item;
       qLock = false;
       qSelected = new Set();
       document.getElementById('q-prog').textContent = qIsDrill
@@ -2172,7 +2190,7 @@
     };
     document.getElementById('q-check').onclick = () => {
       if (qLock) return;
-      const item = qDeck[qPos];
+      const item = qCurrent || qDeck[qPos];
       if (!qSelected.size) { alert('Выбери хотя бы один вариант!'); return; }
       qLock = true;
       const expected = [...item.ans].sort().join(',');
@@ -2365,7 +2383,7 @@
       { id: 37, q: 'Предельно допустимое раскрытие трещин в соответствии с нормами имеет порядок измерения:', opts: ['0.03 мм', '3 мм', '0.3 мм'], ans: 2, exp: 'Нормативные пределы a_crc,ult — 0.2–0.4 мм (порядок 0.3 мм).' },
       { id: 38, q: 'При каком расположении трещины горизонтальная проекция наклонного сечения c может быть принята равной 3·h_0 при расчёте на поперечную силу?', opts: ['«Устье» трещины находится на расстоянии 2·h_0 от опоры', '«Устье» трещины находится у опоры', '«Устье» трещины находится на расстоянии h_0 от опоры'], ans: 0, exp: 'По лекциям Недвиги: при удалении устья трещины на 2·h_0 проекция c может достигать 3·h_0 (а у опоры c = h_0).' },
       { id: 39, q: 'С какой вероятностью (обеспеченностью) гарантируется класс бетона при определении кубиковой прочности?', opts: ['50%', '95%', '2.5%', '0%'], ans: 1, exp: 'Класс бетона гарантируется с обеспеченностью 95% (превышается в 95% испытаний).' },
-      { id: 40, q: 'Расчёт прочности по наклонным сечениям должен обеспечивать прочность изгибаемых элементов на ...?', opts: ['Действие поперечных сил по наклонным сечениям', 'Сжатие по бетонной полосе между наклонными трещинами', 'Действие изгибающих моментов по наклонным сечениям', 'Все вышеперечисленные варианты верны'], ans: 3, exp: 'Обязательны все 3 проверки: полоса между трещинами, действие Q и действие M по наклонным сечениям.' },
+      { id: 40, q: 'Расчёт прочности по наклонным сечениям должен обеспечивать прочность изгибаемых элементов на ...?', opts: ['Действие поперечных сил по наклонным сечениям', 'Сжатие по бетонной полосе между наклонными трещинами', 'Действие изгибающих моментов по наклонным сечениям', 'Все перечисленные варианты верны'], ans: 3, exp: 'Обязательны все 3 проверки: полоса между трещинами, действие Q и действие M по наклонным сечениям.' },
       { id: 41, q: 'Прочность на осевое сжатие образца 150×150×150 мм ... прочности образца 150×150×600 мм', opts: ['равна', 'не зависит от', 'больше', 'меньше'], ans: 2, exp: 'Кубиковая прочность (150×150×150) БОЛЬШЕ призменной (150×150×600) из-за трения плит пресса.' },
       { id: 42, q: 'При каком расположении трещины горизонтальная проекция наклонного сечения c может быть принята равной h_0 при расчёте на действие поперечных сил?', opts: ['«Устье» трещины находится на расстоянии h_0', '«Устье» трещины находится у опоры', '«Устье» трещины находится на расстоянии 2·h_0'], ans: 1, exp: 'Когда устье трещины находится у опоры, расчётная проекция принимается равной h_0.' },
       { id: 43, q: 'Когда требуется установка в изгибаемом элементе двойной арматуры по расчёту?', opts: ['При ξ > ξ_R', 'При ξ < ξ_R', 'При ξ = ξ_R'], ans: 0, exp: 'Когда сжатого бетона не хватает (ξ > ξ_R или A_0 > A_0R) и нельзя увеличить сечение/класс бетона, ставят двойную арматуру.' },
@@ -2430,7 +2448,7 @@
 
     const LS_QZ_MISS = 'jbk_v2_qz_mistakes';
     let qzMistakes = new Set(JSON.parse(localStorage.getItem(LS_QZ_MISS) || '[]'));
-    let qzDeck = [], qzPos = 0, qzScore = 0, qzLock = false, qzLastMode = 'order', qzSelected = new Set();
+    let qzDeck = [], qzPos = 0, qzScore = 0, qzLock = false, qzLastMode = 'order', qzSelected = new Set(), qzCurrent = null;
     let qzSessionErrors = [], qzIsDrill = false, qzInitialLen = 0;
 
     function saveQzMistakes() {
@@ -2486,13 +2504,13 @@
       qzLastMode = mode;
       qzIsDrill = (mode === 'mistakes' || mode === 'session_errors');
       let pool = [...QUIZLET_DATA];
-      if (mode === 'shuffle') pool = pool.sort(() => Math.random() - 0.5);
-      else if (mode === 'blitz20') pool = pool.sort(() => Math.random() - 0.5).slice(0, 20);
+      if (mode === 'shuffle') pool = shuffleArr(pool);
+      else if (mode === 'blitz30') pool = shuffleArr(pool).slice(0, 30);
       else if (mode === 'session_errors' && customIds && customIds.length) {
         const setIds = new Set(customIds);
-        pool = pool.filter(x => setIds.has(x.id)).sort(() => Math.random() - 0.5);
+        pool = shuffleArr(pool.filter(x => setIds.has(x.id)));
       } else if (mode === 'mistakes') {
-        pool = pool.filter(x => qzMistakes.has(x.id)).sort(() => Math.random() - 0.5);
+        pool = shuffleArr(pool.filter(x => qzMistakes.has(x.id)));
         if (!pool.length) { alert('Ошибок в Quizlet пока нет! Сначала пройди тест или отметь сложные вопросы кнопкой «📌 На повтор».'); return; }
       }
       qzDeck = pool; qzInitialLen = pool.length; qzPos = 0; qzScore = 0; qzLock = false; qzSessionErrors = [];
@@ -2519,7 +2537,8 @@
       syncQzPinBtn(item.id);
     }
     function renderQzQ() {
-      const item = qzDeck[qzPos];
+      const item = withShuffledOpts(qzDeck[qzPos]);
+      qzCurrent = item;
       qzLock = false;
       qzSelected = new Set();
       document.getElementById('qz-prog').textContent = qzIsDrill
@@ -2535,7 +2554,7 @@
       document.getElementById('qz-next').classList.add('hidden');
       document.getElementById('qz-check').classList.toggle('hidden', !item.multi);
 
-      const letters = ['А', 'Б', 'В', 'Г', 'Д'];
+      const letters = OPT_LETTERS;
       const opts = document.getElementById('qz-opts');
       opts.innerHTML = item.opts.map((o, i) => `
         <button class="opt-btn" data-i="${i}">
@@ -2588,7 +2607,7 @@
     };
     document.getElementById('qz-check').onclick = () => {
       if (qzLock) return;
-      const item = qzDeck[qzPos];
+      const item = qzCurrent || qzDeck[qzPos];
       if (!qzSelected.size) { alert('Выбери хотя бы один вариант!'); return; }
       qzLock = true;
       const expected = [...item.ans].sort().join(',');
