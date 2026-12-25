@@ -881,12 +881,27 @@
             <b>⚡ Блиц-20 Quizlet</b>
             <span>20 случайных вопросов за 5 мин</span>
           </button>
-          <button class="mode-card" data-qzmode="mistakes">
-            <b>🩹 Ошибки Quizlet</b>
+          <button class="mode-card" data-qzmode="mistakes" style="border-color:rgba(251,113,133,0.45);background:var(--bad-bg);">
+            <b>🩹 Проработка ошибок</b>
             <span id="qz-mistakes-cnt">Ошибок пока нет</span>
           </button>
         </div>
-        <button id="qz-toggle-browse" class="nav-btn" style="width:100%;margin-top:4px;">📋 Показать / скрыть все 100 вопросов списком (шпаргалка)</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+          <button id="qz-toggle-mistakes-list" class="nav-btn">📖 Разбор моих ошибок (<span id="qz-mistakes-num">0</span>)</button>
+          <button id="qz-toggle-browse" class="nav-btn">📋 Все 100 списком</button>
+        </div>
+      </div>
+
+      <div id="qz-mistakes-panel" class="panel hidden" style="margin-top:12px;">
+        <div class="progress-head" style="margin-bottom:10px;">
+          <b style="font-size:15px;">🩹 Мои ошибки Quizlet (<span id="qz-m-panel-cnt">0</span>)</b>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="qz-drill-from-panel" class="primary-btn" style="padding:6px 12px;font-size:12px;">Добить до 100% →</button>
+            <button id="qz-clear-mistakes" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;">Очистить</button>
+          </div>
+        </div>
+        <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">В режиме «Добить до 100%» вопрос, в котором ты снова ошибся, возвращается в конец очереди, пока не ответишь верно.</p>
+        <div id="qz-mistakes-list"></div>
       </div>
 
       <div id="qz-browse" class="hidden" style="margin-top:12px;">
@@ -902,9 +917,13 @@
             <button id="qz-exit" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;">✕ Выйти</button>
           </div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-          <span id="qz-ref" class="badge"></span>
-          <span id="qz-multi-badge" class="status-pill st-review hidden">Выберите несколько вариантов</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span id="qz-ref" class="badge"></span>
+            <span id="qz-drill-badge" class="status-pill st-hard hidden">🩹 Добить до 100%</span>
+            <span id="qz-multi-badge" class="status-pill st-review hidden">Выберите несколько вариантов</span>
+          </div>
+          <button id="qz-pin-mistake" class="icon-btn" style="padding:4px 9px;font-size:11.5px;">📌 На повтор</button>
         </div>
         <h3 id="qz-text" style="margin:0 0 14px;font-size:16.5px;line-height:1.5;"></h3>
         <div id="qz-opts"></div>
@@ -915,13 +934,18 @@
         </div>
       </div>
 
-      <div id="qz-result" class="panel hidden" style="text-align:center;padding:28px 16px;">
+      <div id="qz-result" class="panel hidden" style="text-align:center;padding:24px 16px;">
         <div id="qz-emoji" style="font-size:40px;margin-bottom:8px;">🏆</div>
         <h2 id="qz-res-title" style="margin:0 0 6px;font-size:20px;"></h2>
-        <p id="qz-res-sub" style="margin:0 0 18px;font-size:13px;color:var(--muted);"></p>
+        <p id="qz-res-sub" style="margin:0 0 16px;font-size:13px;color:var(--muted);"></p>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button id="qz-drill-session" class="primary-btn hidden" style="background:linear-gradient(135deg,var(--bad),var(--warn));">🩹 Проработать ошибки</button>
           <button id="qz-retry" class="primary-btn">Пройти снова</button>
           <button id="qz-back-menu" class="icon-btn">К меню Quizlet</button>
+        </div>
+        <div id="qz-res-errors-wrap" class="hidden" style="text-align:left;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+          <div class="sec-label" style="margin-bottom:8px;">📋 Разбор ошибок в этой попытке:</div>
+          <div id="qz-res-errors-list"></div>
         </div>
       </div>
     </section>
@@ -2105,40 +2129,105 @@
     const LS_QZ_MISS = 'jbk_v2_qz_mistakes';
     let qzMistakes = new Set(JSON.parse(localStorage.getItem(LS_QZ_MISS) || '[]'));
     let qzDeck = [], qzPos = 0, qzScore = 0, qzLock = false, qzLastMode = 'order', qzSelected = new Set();
+    let qzSessionErrors = [], qzIsDrill = false, qzInitialLen = 0;
 
     function saveQzMistakes() {
       localStorage.setItem(LS_QZ_MISS, JSON.stringify([...qzMistakes]));
       updateQzMistakesLabel();
+      if (!document.getElementById('qz-mistakes-panel').classList.contains('hidden')) renderQzMistakesPanel();
     }
     function updateQzMistakesLabel() {
       const n = qzMistakes.size;
       const el = document.getElementById('qz-mistakes-cnt');
-      if (el) el.textContent = n ? `${n} вопр. на повторение` : 'Ошибок пока нет — супер!';
+      if (el) el.textContent = n ? `${n} вопр. · добить до 100%` : 'Ошибок пока нет — супер!';
+      const numEl = document.getElementById('qz-mistakes-num');
+      if (numEl) numEl.textContent = n;
+      const pEl = document.getElementById('qz-m-panel-cnt');
+      if (pEl) pEl.textContent = n;
     }
-    function startQz(mode) {
+    function renderQzMistakesPanel() {
+      const items = QUIZLET_DATA.filter(x => qzMistakes.has(x.id));
+      const wrap = document.getElementById('qz-mistakes-list');
+      const drillBtn = document.getElementById('qz-drill-from-panel');
+      drillBtn.classList.toggle('hidden', !items.length);
+      if (!items.length) {
+        wrap.innerHTML = `<p style="text-align:center;color:var(--muted);font-size:13px;padding:12px 0;">Ошибок пока нет! Пройди любой тест Quizlet или нажимай «📌 На повтор» на сложных вопросах.</p>`;
+        return;
+      }
+      wrap.innerHTML = items.map(x => {
+        const ansText = x.multi ? x.ans.map(i => x.opts[i]).join(' · ') : x.opts[x.ans];
+        return `
+          <div class="cheat-item" style="margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:start;">
+              <h4 style="margin-bottom:6px;">${x.id}. ${fmtMath(x.q)}</h4>
+              <button class="icon-btn qz-rm-miss" data-id="${x.id}" style="padding:4px 8px;font-size:11px;flex-shrink:0;color:var(--ok);">✓ Убрать</button>
+            </div>
+            <div style="font-size:13.5px;color:var(--ok);font-weight:600;margin-bottom:4px;">✓ ${fmtMath(ansText)}</div>
+            <div style="font-size:12.5px;color:var(--muted);line-height:1.45;">${fmtMath(x.exp)}</div>
+          </div>`;
+      }).join('');
+      wrap.querySelectorAll('.qz-rm-miss').forEach(btn => {
+        btn.onclick = () => {
+          qzMistakes.delete(Number(btn.dataset.id));
+          saveQzMistakes();
+        };
+      });
+    }
+    function syncQzPinBtn(id) {
+      const btn = document.getElementById('qz-pin-mistake');
+      const pinned = qzMistakes.has(id);
+      btn.textContent = pinned ? '📌 В повторе ✓' : '📌 На повтор';
+      btn.style.borderColor = pinned ? 'var(--warn)' : 'var(--border)';
+      btn.style.color = pinned ? 'var(--warn)' : 'var(--text)';
+    }
+    function startQz(mode, customIds = null) {
       qzLastMode = mode;
+      qzIsDrill = (mode === 'mistakes' || mode === 'session_errors');
       let pool = [...QUIZLET_DATA];
       if (mode === 'shuffle') pool = pool.sort(() => Math.random() - 0.5);
       else if (mode === 'blitz20') pool = pool.sort(() => Math.random() - 0.5).slice(0, 20);
-      else if (mode === 'mistakes') {
-        pool = pool.filter(x => qzMistakes.has(x.id));
-        if (!pool.length) { alert('Ошибок в Quizlet пока нет! Сначала пройди тест.'); return; }
+      else if (mode === 'session_errors' && customIds && customIds.length) {
+        const setIds = new Set(customIds);
+        pool = pool.filter(x => setIds.has(x.id)).sort(() => Math.random() - 0.5);
+      } else if (mode === 'mistakes') {
+        pool = pool.filter(x => qzMistakes.has(x.id)).sort(() => Math.random() - 0.5);
+        if (!pool.length) { alert('Ошибок в Quizlet пока нет! Сначала пройди тест или отметь сложные вопросы кнопкой «📌 На повтор».'); return; }
       }
-      qzDeck = pool; qzPos = 0; qzScore = 0; qzLock = false;
+      qzDeck = pool; qzInitialLen = pool.length; qzPos = 0; qzScore = 0; qzLock = false; qzSessionErrors = [];
       document.getElementById('qz-menu').classList.add('hidden');
       document.getElementById('qz-browse').classList.add('hidden');
+      document.getElementById('qz-mistakes-panel').classList.add('hidden');
       document.getElementById('qz-result').classList.add('hidden');
       document.getElementById('qz-run').classList.remove('hidden');
       renderQzQ();
+    }
+    function handleQzAnswerResult(item, ok) {
+      if (ok) {
+        qzScore++;
+        qzMistakes.delete(item.id);
+      } else {
+        qzMistakes.add(item.id);
+        if (!qzSessionErrors.includes(item.id)) qzSessionErrors.push(item.id);
+        if (qzIsDrill) {
+          // В режиме проработки ошибок возвращаем вопрос в конец очереди до верного ответа!
+          qzDeck.push({ ...item, _retry: true });
+        }
+      }
+      saveQzMistakes();
+      syncQzPinBtn(item.id);
     }
     function renderQzQ() {
       const item = qzDeck[qzPos];
       qzLock = false;
       qzSelected = new Set();
-      document.getElementById('qz-prog').textContent = `Вопрос ${qzPos + 1} / ${qzDeck.length}`;
-      document.getElementById('qz-score').textContent = `Счёт: ${qzScore}`;
-      document.getElementById('qz-ref').textContent = `📘 Quizlet · №${item.id}`;
+      document.getElementById('qz-prog').textContent = qzIsDrill
+        ? `Осталось: ${qzDeck.length - qzPos} (шаг ${qzPos + 1} / ${qzDeck.length})`
+        : `Вопрос ${qzPos + 1} / ${qzDeck.length}`;
+      document.getElementById('qz-score').textContent = `Верно: ${qzScore}`;
+      document.getElementById('qz-ref').textContent = item._retry ? `🔁 Повтор · Quizlet №${item.id}` : `📘 Quizlet · №${item.id}`;
+      document.getElementById('qz-drill-badge').classList.toggle('hidden', !qzIsDrill);
       document.getElementById('qz-multi-badge').classList.toggle('hidden', !item.multi);
+      syncQzPinBtn(item.id);
       document.getElementById('qz-text').innerHTML = fmtMath(item.q);
       document.getElementById('qz-fb').classList.add('hidden');
       document.getElementById('qz-next').classList.add('hidden');
@@ -2169,9 +2258,7 @@
             qzLock = true;
             const idx = Number(btn.dataset.i);
             const ok = idx === item.ans;
-            if (ok) { qzScore++; qzMistakes.delete(item.id); }
-            else { qzMistakes.add(item.id); }
-            saveQzMistakes();
+            handleQzAnswerResult(item, ok);
 
             opts.querySelectorAll('.opt-btn').forEach((b, k) => {
               b.disabled = true;
@@ -2179,15 +2266,24 @@
               else if (k === idx && !ok) b.classList.add('wrong');
               else b.classList.add('dim');
             });
+            const retryNote = (!ok && qzIsDrill) ? ' <i>(Вопрос добавлен в конец очереди для повтора!)</i>' : '';
             const fb = document.getElementById('qz-fb');
-            fb.innerHTML = `<b style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✓ Верно!' : '✕ Неверно.'}</b> ${fmtMath(item.exp)}`;
+            fb.innerHTML = `<b style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✓ Верно!' : '✕ Неверно.'}</b> ${fmtMath(item.exp)}${retryNote}`;
             fb.classList.remove('hidden');
-            document.getElementById('qz-score').textContent = `Счёт: ${qzScore}`;
+            document.getElementById('qz-score').textContent = `Верно: ${qzScore}`;
             document.getElementById('qz-next').classList.remove('hidden');
           };
         });
       }
     }
+    document.getElementById('qz-pin-mistake').onclick = () => {
+      const item = qzDeck[qzPos];
+      if (!item) return;
+      if (qzMistakes.has(item.id)) qzMistakes.delete(item.id);
+      else qzMistakes.add(item.id);
+      saveQzMistakes();
+      syncQzPinBtn(item.id);
+    };
     document.getElementById('qz-check').onclick = () => {
       if (qzLock) return;
       const item = qzDeck[qzPos];
@@ -2196,9 +2292,7 @@
       const expected = [...item.ans].sort().join(',');
       const got = [...qzSelected].sort().join(',');
       const ok = expected === got;
-      if (ok) { qzScore++; qzMistakes.delete(item.id); }
-      else { qzMistakes.add(item.id); }
-      saveQzMistakes();
+      handleQzAnswerResult(item, ok);
 
       document.getElementById('qz-opts').querySelectorAll('.opt-btn').forEach((b, k) => {
         b.disabled = true;
@@ -2209,10 +2303,11 @@
         else if (isPicked && !isAns) b.classList.add('wrong');
         else b.classList.add('dim');
       });
+      const retryNote = (!ok && qzIsDrill) ? ' <i>(Вопрос добавлен в конец очереди для повтора!)</i>' : '';
       const fb = document.getElementById('qz-fb');
-      fb.innerHTML = `<b style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✓ Верно!' : '✕ Неверно (выделены все правильные).'}</b> ${fmtMath(item.exp)}`;
+      fb.innerHTML = `<b style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✓ Верно!' : '✕ Неверно (выделены все правильные).'}</b> ${fmtMath(item.exp)}${retryNote}`;
       fb.classList.remove('hidden');
-      document.getElementById('qz-score').textContent = `Счёт: ${qzScore}`;
+      document.getElementById('qz-score').textContent = `Верно: ${qzScore}`;
       document.getElementById('qz-check').classList.add('hidden');
       document.getElementById('qz-next').classList.remove('hidden');
     };
@@ -2223,12 +2318,39 @@
         document.getElementById('qz-run').classList.add('hidden');
         document.getElementById('qz-result').classList.remove('hidden');
         const pct = Math.round((qzScore / qzDeck.length) * 100);
-        document.getElementById('qz-emoji').textContent = pct >= 85 ? '🏆' : pct >= 60 ? '💪' : '📘';
-        document.getElementById('qz-res-title').textContent = `${qzScore} из ${qzDeck.length} (${pct}%)`;
-        document.getElementById('qz-res-sub').textContent =
-          pct >= 85 ? 'Отличный результат по базе Quizlet!' :
-          pct >= 60 ? 'Хорошо! Добей слабые вопросы через «Ошибки Quizlet».' :
-          'Открой список-шпаргалку Quizlet внизу и пробегись по ответам!';
+        document.getElementById('qz-emoji').textContent = qzIsDrill ? '🎯' : (pct >= 85 ? '🏆' : pct >= 60 ? '💪' : '📘');
+        document.getElementById('qz-res-title').textContent = qzIsDrill
+          ? `Все ${qzInitialLen} ошибок проработаны!`
+          : `${qzScore} из ${qzDeck.length} (${pct}%)`;
+        document.getElementById('qz-res-sub').textContent = qzIsDrill
+          ? `Отлично! Ты закрыл все ошибочные вопросы до верного ответа (всего шагов: ${qzDeck.length}).`
+          : (pct >= 85 ? 'Отличный результат по базе Quizlet!' :
+             pct >= 60 ? 'Хорошо! Нажми кнопку ниже, чтобы сразу добить ошибки этой попытки до 100%.' :
+             'Проработай ошибки этой попытки прямо сейчас — так материал запомнится с первого раза!');
+
+        const drillBtn = document.getElementById('qz-drill-session');
+        const errWrap = document.getElementById('qz-res-errors-wrap');
+        const errList = document.getElementById('qz-res-errors-list');
+        if (!qzIsDrill && qzSessionErrors.length) {
+          drillBtn.textContent = `🩹 Проработать ошибки (${qzSessionErrors.length})`;
+          drillBtn.classList.remove('hidden');
+          drillBtn.onclick = () => startQz('session_errors', [...qzSessionErrors]);
+          errWrap.classList.remove('hidden');
+          errList.innerHTML = qzSessionErrors.map(id => {
+            const x = QUIZLET_DATA.find(item => item.id === id);
+            if (!x) return '';
+            const ansText = x.multi ? x.ans.map(i => x.opts[i]).join(' · ') : x.opts[x.ans];
+            return `
+              <div class="cheat-item" style="margin-bottom:8px;">
+                <h4 style="margin-bottom:5px;">${x.id}. ${fmtMath(x.q)}</h4>
+                <div style="font-size:13.5px;color:var(--ok);font-weight:600;margin-bottom:4px;">✓ ${fmtMath(ansText)}</div>
+                <div style="font-size:12.5px;color:var(--muted);line-height:1.45;">${fmtMath(x.exp)}</div>
+              </div>`;
+          }).join('');
+        } else {
+          drillBtn.classList.add('hidden');
+          errWrap.classList.add('hidden');
+        }
       } else renderQzQ();
     };
     document.getElementById('qz-retry').onclick = () => startQz(qzLastMode);
@@ -2237,6 +2359,19 @@
       document.getElementById('qz-result').classList.add('hidden');
       document.getElementById('qz-menu').classList.remove('hidden');
       updateQzMistakesLabel();
+    };
+    document.getElementById('qz-toggle-mistakes-list').onclick = () => {
+      const p = document.getElementById('qz-mistakes-panel');
+      document.getElementById('qz-browse').classList.add('hidden');
+      p.classList.toggle('hidden');
+      if (!p.classList.contains('hidden')) renderQzMistakesPanel();
+    };
+    document.getElementById('qz-drill-from-panel').onclick = () => startQz('mistakes');
+    document.getElementById('qz-clear-mistakes').onclick = () => {
+      if (!qzMistakes.size) return;
+      if (!confirm('Очистить весь список ошибок Quizlet?')) return;
+      qzMistakes.clear();
+      saveQzMistakes();
     };
     function renderQzBrowse(query = '') {
       const s = query.trim().toLowerCase();
@@ -2253,6 +2388,7 @@
     }
     document.getElementById('qz-toggle-browse').onclick = () => {
       const box = document.getElementById('qz-browse');
+      document.getElementById('qz-mistakes-panel').classList.add('hidden');
       box.classList.toggle('hidden');
       if (!box.classList.contains('hidden')) renderQzBrowse(document.getElementById('qz-search').value);
     };
